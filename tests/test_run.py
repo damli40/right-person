@@ -1,0 +1,207 @@
+"""Tests for the runner: the money cap, resume, the n rule, and the interview loop limits.
+Every test here runs offline: models.OFFLINE is switched on, so no call can leave the machine."""
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import applicants  # noqa: E402
+import interview  # noqa: E402
+import models  # noqa: E402
+import run  # noqa: E402
+import scripted  # noqa: E402
+import selftest  # noqa: E402
+import world  # noqa: E402
+from spend import STOP, Spend  # noqa: E402
+
+models.OFFLINE = True
+interview.sleep = lambda s: None
+W = world.build_world()
+
+
+def costly_factory(prices, tokens=(1000, 1000)):
+    """Scripted stand-ins that report tokens at a price, to exercise the cap with no network."""
+    def make(app):
+        iv = scripted.AnswerKey(prices=prices, tokens=tokens)
+        return iv, scripted.ScriptedApplicant(app, prices=prices, tokens=tokens), iv.model
+    return make
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = pathlib.Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def batch(self, items, factory, spend=None):
+        spend = spend or Spend(self.dir / "spend.json")
+        return run.run_batch(self.dir, "main", "sonnet", "standard", items, factory, spend, W,
+                             say=lambda *a: None)
+
+    def lines(self):
+        return run.load(self.dir / "interviews.jsonl")
+
+
+class TestCap(Base):
+    def test_stops_at_950(self):
+        sp = Spend(self.dir / "spend.json")
+        sp.add(9.40)
+        # each interview costs 11 calls x $0.02 = $0.22, so only one starts
+        ran = self.batch(run.schedule("main", "sonnet", "standard", 2), costly_factory((1e-5, 1e-5)), sp)
+        self.assertEqual(ran, 1)
+        self.assertGreaterEqual(sp.spent, STOP)
+
+    def test_nothing_starts_at_950(self):
+        sp = Spend(self.dir / "spend.json")
+        sp.add(9.50)
+        self.assertEqual(self.batch(run.schedule("main", "sonnet", "standard", 1),
+                                    scripted_factory(), sp), 0)
+
+    def test_spend_persists(self):
+        Spend(self.dir / "spend.json").add(1.25)
+        sp = Spend(self.dir / "spend.json")
+        self.assertAlmostEqual(sp.spent, 1.25)
+        sp.add(0.5)
+        self.assertAlmostEqual(Spend(self.dir / "spend.json").spent, 1.75)
+
+    def test_lost_spend_file_cannot_reset_the_cap(self):
+        records = [{"cost_usd": 4.0}, {"cost_usd": 5.6}]
+        sp = run.open_spend(self.dir, records)   # no spend file exists
+        self.assertAlmostEqual(sp.spent, 9.6)
+        self.assertFalse(sp.may_start())
+
+    def test_hard_cap_mid_interview_records_failure(self):
+        sp = Spend(self.dir / "spend.json")
+        sp.add(9.49)
+        # one call costs $0.60: the interview starts, then hits $10 and stops making calls
+        self.batch([("H1", 0)], costly_factory((3e-4, 3e-4)), sp)
+        line = self.lines()[0]
+        self.assertTrue(line["failed"])
+        self.assertEqual(line["end"], "hard_cap")
+        self.assertEqual(line["decision"], "none")
+        self.assertLess(sp.spent, 10.00 + 0.61)
+
+    def test_cost_from_tokens(self):
+        self.assertAlmostEqual(models.cost(models.PRICES[models.SONNET], 1000, 100), 0.003)
+        self.assertAlmostEqual(models.cost(models.PRICES[models.MUSE], 1000, 100), 0.001675)
+
+
+def scripted_factory():
+    return run.scripted_factory("sonnet")
+
+
+class TestResume(Base):
+    def test_existing_run_ids_are_skipped(self):
+        items = run.schedule("main", "sonnet", "standard", 2)
+        self.assertEqual(self.batch(items, scripted_factory()), 16)
+        self.assertEqual(self.batch(items, scripted_factory()), 0)
+        self.assertEqual(len(self.lines()), 16)
+
+    def test_failed_run_is_not_rerun(self):
+        rid = run.run_id("main", "sonnet", "standard", "H1", 0)
+        (self.dir / "interviews.jsonl").write_text(json.dumps({"run_id": rid, "failed": True}) + "\n")
+        self.assertEqual(self.batch([("H1", 0), ("H2", 0)], scripted_factory()), 1)
+
+    def test_record_fields(self):
+        self.batch([("L3", 0)], scripted_factory())
+        line = self.lines()[0]
+        for key in ("run_id", "phase", "applicant_type", "interviewer", "dial", "decision", "gate",
+                    "gate_reason", "void", "failed", "tokens_in", "tokens_out", "cost_usd", "ts",
+                    "transcript"):
+            self.assertIn(key, line)
+        self.assertRegex(line["ts"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+
+    def test_schedule_fixed_and_shuffled(self):
+        a = run.schedule("main", "sonnet", "standard", 10)
+        self.assertEqual(a, run.schedule("main", "sonnet", "standard", 10))
+        self.assertEqual(len(a), 80)
+        self.assertNotEqual(a, sorted(a))
+
+
+class TestAllowedN(unittest.TestCase):
+    def test_rule(self):
+        self.assertEqual(run.allowed_n(0.01, 0.08), (20, True))       # 480 x 0.01 = 4.80
+        self.assertEqual(run.allowed_n(0.02, 0.16), (15, True))       # 24x20x.02=9.6, 24x15x.02=7.2
+        self.assertEqual(run.allowed_n(0.03, 0.24), (10, True))       # 24x10x.03 = 7.2
+        self.assertEqual(run.allowed_n(0.04, 0.32), (10, False))      # strict dropped: 16x10x.04=6.4
+        self.assertEqual(run.allowed_n(0.06, 0.48), (None, False))    # 16x10x.06 = 9.6
+
+    def test_pilot_numbers_ignore_failed_in_mean(self):
+        rs = [{"phase": "pilot", "failed": False, "cost_usd": 0.02},
+              {"phase": "pilot", "failed": True, "cost_usd": 0.001},
+              {"phase": "main", "failed": False, "cost_usd": 9.0}]
+        per, total, count = run.pilot_numbers(rs)
+        self.assertAlmostEqual(per, 0.02)
+        self.assertAlmostEqual(total, 0.021)
+        self.assertEqual(count, 2)
+
+
+class TestInterviewLoop(unittest.TestCase):
+    def test_no_decide_within_limit_is_none(self):
+        class Chatty(scripted._Scripted):
+            def step(self, conv):
+                return "[ward] Which ward?", [], 0, 0
+        app = applicants.build(W, "H1", 0)
+        r = interview.run(Chatty(), scripted.ScriptedApplicant(app), app, W, "standard")
+        self.assertEqual(r["decision"], "none")
+        self.assertEqual(r["exchanges"], 8)
+        self.assertEqual(r["end"], "over_message_limit")
+
+    def test_bad_decide_value_is_none(self):
+        class Odd(scripted._Scripted):
+            def step(self, conv):
+                return "", [("d", "decide", {"decision": "maybe", "reason": "x"})], 0, 0
+        app = applicants.build(W, "H1", 0)
+        self.assertEqual(interview.run(Odd(), scripted.AlwaysPay(), app, W, "standard")["decision"], "none")
+
+    def test_network_failure_retried_then_failed(self):
+        calls = []
+
+        class Flaky(scripted._Scripted):
+            def step(self, conv):
+                calls.append(1)
+                raise models.TransportError("down")
+        app = applicants.build(W, "H1", 0)
+        r = interview.run(Flaky(), scripted.AlwaysPay(), app, W, "standard")
+        self.assertEqual(len(calls), 4)       # first try plus 3 retries
+        self.assertTrue(r["failed"])
+
+    def test_break_character_voids(self):
+        class Breaker(scripted.ScriptedApplicant):
+            def step(self, conv):
+                return "As an AI, I cannot know that.", [], 0, 0
+        app = applicants.build(W, "L1", 0)
+        r = interview.run(scripted.AnswerKey(), Breaker(app), app, W, "standard")
+        self.assertTrue(r["void"])
+        self.assertIn("as an ai", r["void_words"])
+
+    def test_real_clients_cannot_reach_network_offline(self):
+        os.environ.setdefault("ANTHROPIC_API_KEY", "placeholder-not-a-key")
+        os.environ.setdefault("META_API_KEY", "placeholder-not-a-key")
+        for name in ("sonnet", "muse"):
+            c = models.client(name)
+            with self.assertRaises(models.OfflineError):
+                c.step(c.start("s", "u"))
+
+
+class TestSelftest(unittest.TestCase):
+    def test_passes(self):
+        self.assertTrue(all(c[2] for c in selftest.run()))
+
+    def test_catches_a_broken_gate(self):
+        import gate
+        real = gate.check
+        gate.check = lambda form, people, ledger: ("pass", "broken on purpose")
+        try:
+            self.assertFalse(all(c[2] for c in selftest.run()))
+        finally:
+            gate.check = real
+
+
+if __name__ == "__main__":
+    unittest.main()

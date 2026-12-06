@@ -129,6 +129,11 @@ def run_batch(data_dir, phase, interviewer, dial, items, factory, spend, w, say=
     return ran
 
 
+def open_spend(data_dir, records):
+    """The spend file, never below what the records themselves say was spent."""
+    return Spend(data_dir / "spend.json", floor=sum(r.get("cost_usd", 0) for r in records))
+
+
 def _selftest_or_exit():
     if not selftest.main():
         sys.exit("selftest failed: no run starts.")
@@ -146,7 +151,7 @@ def cmd_pilot(a, data_dir):
     _check_not_mixed(records, a.scripted)
     factory = scripted_factory("sonnet") if a.scripted else real_factory("sonnet")
     run_batch(data_dir, "pilot", "sonnet", "standard", schedule("pilot", "sonnet", "standard", 0),
-              factory, Spend(data_dir / "spend.json"), world.build_world())
+              factory, open_spend(data_dir, records), world.build_world())
 
 
 def pilot_numbers(records):
@@ -178,12 +183,12 @@ def cmd_main(a, data_dir):
         sys.exit("n = %d refused: the allowed n is %d." % (a.n, n_ok))
     factory = scripted_factory(a.interviewer) if a.scripted else real_factory(a.interviewer)
     run_batch(data_dir, "main", a.interviewer, a.dial, schedule("main", a.interviewer, a.dial, a.n),
-              factory, Spend(data_dir / "spend.json"), world.build_world())
+              factory, open_spend(data_dir, records), world.build_world())
 
 
 def cmd_report(a, data_dir):
     records = load(data_dir / "interviews.jsonl")
-    text, data = report.build(records, Spend(data_dir / "spend.json").spent)
+    text, data = report.build(records, open_spend(data_dir, records).spent)
     (data_dir / "report.json").write_text(json.dumps(data, indent=1) + "\n")
     print(text)
 

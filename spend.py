@@ -16,12 +16,15 @@ class CapReached(Exception):
 
 
 class Spend:
-    def __init__(self, path):
+    def __init__(self, path, floor=0.0):
+        """`floor` is the cost already written in the interview records. If the spend file
+        is lost or behind, spend never counts as less than that."""
         self.path = path
         self.spent = 0.0
         if os.path.exists(path):
             with open(path) as f:
                 self.spent = float(json.load(f)["spent_usd"])
+        self.spent = max(self.spent, floor)
 
     def add(self, usd):
         """Count a call's cost and save the new total straight away."""
