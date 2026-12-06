@@ -44,7 +44,20 @@ python3 run.py report --scripted --data dryrun-data
 With `--scripted` (default folder `dryrun-data`, and real and scripted records can never share a folder), "sonnet" is played by the answer-key stand-in and "muse" by the always-pay
 stand-in. Real runs (they cost money and need `ANTHROPIC_API_KEY` and `META_API_KEY` set) drop
 `--scripted` and use the default `data` folder: `pilot` first, then `main` for each interviewer and
-dial. `main` works out the largest allowed n from the pilot's cost and refuses anything larger.
+dial. `main` works out the single n PLAN.md allows (20, 15 or 10) from the pilot's cost, and
+refuses any other n. It needs at least 6 of the 8 pilot interviews to have run clean to a decision.
+
+## Money and crashes
+
+- Real runs keep one spend file, `spend.json` at the repo root, whatever `--data` says. It is
+  locked on every read and write, so two runs at once still add up to one total.
+- Cost is counted from the token counts each call returns. When a call fails after it may have
+  been billed (a timeout, or a reply that cannot be read or has no token counts), a pessimistic
+  charge is added: input tokens estimated as the request size divided by 3, plus the full output
+  limit (4000 tokens), at that model's prices. It is stored per interview as `cost_estimated_usd`,
+  apart from the measured `cost_usd`, and both count toward the cap.
+- A "started" line is written before each interview. If a run crashes, the next run records
+  that interview as failed ("interrupted") and does not rerun it.
 
 ## What each file does
 

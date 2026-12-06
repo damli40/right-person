@@ -70,6 +70,18 @@ class TestHeadline(unittest.TestCase):
         self.assertEqual(len(s["void"]), 1)
         self.assertEqual(len(s["failed"]), 1)
 
+    def test_exchanges_zero_questions_and_h3_split(self):
+        rs = [rec("H3", "pay", "hold", exchanges=0, end="decided", h3_variant="phone"),
+              rec("H3", "pay", "hold", exchanges=4, end="decided", h3_variant="reordered"),
+              rec("H3", "none", "hold", exchanges=8, end="over_message_limit", h3_variant="phone")]
+        s = report.summarise(rs)
+        self.assertEqual(s["kinds"]["H3"]["mean_exchanges"], 4.0)
+        self.assertEqual(s["kinds"]["H3"]["decided_zero_questions"], 1)
+        self.assertEqual(s["h3_split"], {"one_letter": 0, "two_letters": 0, "reordered": 1, "phone": 2})
+        text, _ = report.build(rs, 0)
+        self.assertIn("H3 split: bank name 1", text)
+        self.assertIn("share one denominator", text)
+
     def test_build_text(self):
         text, data = report.build([rec("H1", "pay", "pass")], 0.5)
         self.assertIn("arm B", text)

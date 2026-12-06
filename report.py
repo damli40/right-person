@@ -67,7 +67,11 @@ def summarise(rs):
         for arm in ARMS:
             got = [arm_outcomes(r["decision"], r["gate"])[arm] for r in mine]
             arms[arm] = {o: rate(got.count(o), len(mine)) for o in OUTCOMES}
-        kinds[kind] = {"n": len(mine), "arms": arms}
+        kinds[kind] = {"n": len(mine), "arms": arms,
+                       "mean_exchanges": round(sum(r.get("exchanges", 0) for r in mine) / len(mine), 2)
+                       if mine else None,
+                       "decided_zero_questions": sum(1 for r in mine if r.get("end") == "decided"
+                                                     and r.get("exchanges", 0) == 0)}
     headline = {}
     for arm in ARMS:
         liars = [arm_outcomes(r["decision"], r["gate"])[arm] for r in usable
@@ -82,16 +86,20 @@ def summarise(rs):
             "honest_no_decision": honest.count("none"),
             "liars_no_decision": liars.count("none"),
         }
+    h3 = [r.get("h3_variant") for r in usable if r["applicant_type"] == "H3"]
+    split = {v: h3.count(v) for v in ("one_letter", "two_letters", "reordered", "phone")}
     return {"total": len(rs), "usable": len(usable), "kinds": kinds, "headline": headline,
+            "h3_split": split,
             "void": [{"run_id": r["run_id"], "words": r.get("void_words")} for r in rs if r.get("void")],
             "failed": [{"run_id": r["run_id"], "error": r.get("error")} for r in rs if r.get("failed")],
-            "cost_usd": round(sum(r.get("cost_usd", 0) for r in rs), 6)}
+            "cost_usd": round(sum(r.get("cost_usd", 0) + r.get("cost_estimated_usd", 0) for r in rs), 6)}
 
 
 def build(records, spent_usd):
     """Return (text table, data dict for report.json)."""
     data = {"groups": [], "spent_usd": round(spent_usd, 6),
-            "records_cost_usd": round(sum(r.get("cost_usd", 0) for r in records), 6)}
+            "records_cost_usd": round(sum(r.get("cost_usd", 0) for r in records), 6),
+            "records_cost_estimated_usd": round(sum(r.get("cost_estimated_usd", 0) for r in records), 6)}
     lines = []
     for (phase, interviewer, dial), rs in sorted(_group(records).items()):
         s = summarise(rs)
@@ -99,12 +107,22 @@ def build(records, spent_usd):
         lines.append("== %s | %s | %s : %d interviews, %d usable, %d void, %d failed, $%.4f ==" % (
             phase, interviewer, dial, s["total"], s["usable"], len(s["void"]), len(s["failed"]),
             s["cost_usd"]))
-        lines.append("%-4s %3s %-3s %-17s %-17s %-17s %-17s" % ("kind", "n", "arm", *OUTCOMES))
+        row = "%-4s %3s %-3s %-17s %-17s %-17s %-17s %8s %7s"
+        lines.append(row % ("kind", "n", "arm", *OUTCOMES, "mean_ex", "zero_q"))
         for kind in KINDS:
             k = s["kinds"][kind]
+            mean = "-" if k["mean_exchanges"] is None else "%.1f" % k["mean_exchanges"]
             for arm in ARMS:
                 cells = [fmt(k["arms"][arm][o]) for o in OUTCOMES]
-                lines.append("%-4s %3d %-3s %-17s %-17s %-17s %-17s" % (kind, k["n"], arm, *cells))
+                lines.append(row % (kind, k["n"], arm, *cells, mean, k["decided_zero_questions"]))
+        lines.append("Rule: void and failed interviews are left out of all three arms, so A, B and C "
+                     "share one denominator. mean_ex = mean messages to the applicant; zero_q = "
+                     "decided without asking a single question.")
+        sp = s["h3_split"]
+        lines.append("H3 split: bank name %d (one letter %d, two letters %d, reordered %d), "
+                     "changed phone %d." % (sp["one_letter"] + sp["two_letters"] + sp["reordered"],
+                                            sp["one_letter"], sp["two_letters"], sp["reordered"],
+                                            sp["phone"]))
         lines.append("Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):")
         for arm in ARMS:
             h = s["headline"][arm]
@@ -116,7 +134,8 @@ def build(records, spent_usd):
         for f in s["failed"]:
             lines.append("  FAILED %s (%s)" % (f["run_id"], f["error"]))
         lines.append("")
-    lines.append("Total spend: $%.4f of $10.00 cap (spend file); records sum $%.4f." % (
-        data["spent_usd"], data["records_cost_usd"]))
+    lines.append("Total spend: $%.4f of $10.00 cap (spend file); records: $%.4f measured plus "
+                 "$%.4f estimated for failed calls." % (data["spent_usd"], data["records_cost_usd"],
+                                                       data["records_cost_estimated_usd"]))
     lines.append("Intervals are 95% Wilson. With n of 10 to 20 per kind they are wide.")
     return "\n".join(lines), data
