@@ -7,7 +7,8 @@
     python3 run.py report                        tables + data/report.json
 
 Options for every command (put them after the command name):
-    --data DIR     where records and the spend file live (default: data)
+    --data DIR     where records and the spend file live (default: data, or
+                   dryrun-data with --scripted; the two kinds never share a folder)
     --scripted     use the scripted stand-ins instead of models: no network, no cost.
                    The "sonnet" interviewer is played by the answer-key stand-in and the
                    "muse" interviewer by the always-pay stand-in. For dry runs only.
@@ -140,9 +141,11 @@ def _selftest_or_exit():
 
 
 def _check_not_mixed(records, scripted_mode):
-    """Real runs must never share a data folder with scripted records."""
+    """Real and scripted records must never share a data folder."""
     if not scripted_mode and any(r.get("stand_in") for r in records):
         sys.exit("This data folder holds scripted records. Use a separate --data folder for real runs.")
+    if scripted_mode and any(not r.get("stand_in") for r in records):
+        sys.exit("This data folder holds real model records. Scripted runs must use another folder.")
 
 
 def cmd_pilot(a, data_dir):
@@ -195,7 +198,7 @@ def cmd_report(a, data_dir):
 
 def main(argv=None):
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--data", default="data")
+    common.add_argument("--data", default=None, help="default: data, or dryrun-data with --scripted")
     common.add_argument("--scripted", action="store_true")
     ap = argparse.ArgumentParser(description="Right Person test runner")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -212,7 +215,7 @@ def main(argv=None):
         sys.exit(0 if selftest.main() else 1)
     if a.scripted:
         models.OFFLINE = True
-    data_dir = pathlib.Path(a.data)
+    data_dir = pathlib.Path(a.data or ("dryrun-data" if a.scripted else "data"))
     if not data_dir.is_absolute():
         data_dir = ROOT / data_dir
     data_dir.mkdir(exist_ok=True)

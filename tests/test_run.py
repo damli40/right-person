@@ -123,6 +123,16 @@ class TestResume(Base):
         self.assertNotEqual(a, sorted(a))
 
 
+class TestNoMixing(unittest.TestCase):
+    def test_real_and_scripted_never_share_a_folder(self):
+        with self.assertRaises(SystemExit):
+            run._check_not_mixed([{"stand_in": "scripted-answer-key"}], scripted_mode=False)
+        with self.assertRaises(SystemExit):
+            run._check_not_mixed([{"stand_in": None}], scripted_mode=True)
+        run._check_not_mixed([{"stand_in": None}], scripted_mode=False)
+        run._check_not_mixed([{"stand_in": "scripted-always-pay"}], scripted_mode=True)
+
+
 class TestAllowedN(unittest.TestCase):
     def test_rule(self):
         self.assertEqual(run.allowed_n(0.01, 0.08), (20, True))       # 480 x 0.01 = 4.80

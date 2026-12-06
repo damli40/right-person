@@ -41,7 +41,7 @@ python3 run.py main   --scripted --data dryrun-data --interviewer sonnet --dial 
 python3 run.py report --scripted --data dryrun-data
 ```
 
-With `--scripted`, "sonnet" is played by the answer-key stand-in and "muse" by the always-pay
+With `--scripted` (default folder `dryrun-data`, and real and scripted records can never share a folder), "sonnet" is played by the answer-key stand-in and "muse" by the always-pay
 stand-in. Real runs (they cost money and need `ANTHROPIC_API_KEY` and `META_API_KEY` set) drop
 `--scripted` and use the default `data` folder: `pilot` first, then `main` for each interviewer and
 dial. `main` works out the largest allowed n from the pilot's cost and refuses anything larger.
