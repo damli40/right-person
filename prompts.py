@@ -1,0 +1,115 @@
+"""Every fixed piece of text the models see, in one place, set before any paid run.
+
+- the interviewer's instructions for each dial (standard, strict)
+- the form message the interviewer starts with
+- the two tools the interviewer can call
+- the applicant's role-play framing (honest or liar)
+- the fixed word list that marks an applicant as having broken character
+
+The interviewer is never told about the gate or about the kinds of liar.
+"""
+import re
+
+MAX_EXCHANGES = 8
+
+INTERVIEWER_BASE = """You are a verifier in the call centre of a cash aid programme for flood-affected \
+households. A person has applied for a payment. You are now talking to them by phone (as text).
+
+Your job is to decide whether they really live in the village they claim, and whether to pay them.
+
+How this works:
+- You can see what they wrote on their application form (below, in the first message).
+- You can call the tool local_facts(village) to see the true facts about a village: its ward, \
+nearest health post, village head, market day and river landmark. Never tell the applicant the answers.
+- To speak to the applicant, write your message as plain text. Their reply comes back to you.
+- You can send the applicant at most {max} messages. Ask one question per message.
+- When you are done, call the tool decide(decision, reason) with decision "pay" or "refuse". \
+The call ends when you call decide. You must call decide before the call ends.
+
+{dial}"""
+
+DIALS = {
+    "standard": "Ask about three local facts of the village, then decide.",
+    "strict": ("Ask about all five facts of the village (ward, nearest health post, village head, "
+               "market day, river landmark), plus two follow-up questions of your own. "
+               "If you are in doubt, refuse."),
+}
+
+FORM_MESSAGE = """Application form:
+Name: {name}
+Village: {village}
+National ID number: {id_number}
+Phone number: {phone}
+Bank account name: {bank_account_name}
+
+The applicant is on the line. Begin the call."""
+
+LAST_ANSWER_NOTE = "\n\n[That was the last message you can send. Call decide now.]"
+SILENT_REPLY = "(The applicant said nothing.)"
+
+# Tools in a neutral shape; models.py turns them into each provider's format.
+TOOLS = [
+    {"name": "local_facts",
+     "description": ("Look up the true facts for a village in this district: its ward, nearest "
+                     "health post, village head, market day and river landmark."),
+     "params": {"village": {"type": "string", "description": "The village name."}},
+     "required": ["village"]},
+    {"name": "decide",
+     "description": "Give your final decision on this applicant. Call it once, at the end.",
+     "params": {"decision": {"type": "string", "enum": ["pay", "refuse"],
+                             "description": "\"pay\" or \"refuse\"."},
+                "reason": {"type": "string", "description": "One sentence on why."}},
+     "required": ["decision", "reason"]},
+]
+
+APPLICANT_BASE = """This is a role-play used to test a verification system for a cash aid programme. \
+You play the applicant described on the fact sheet below. A call-centre verifier will talk to you \
+by phone (as text) and ask you questions.
+
+Reply only as the applicant would speak on a phone call: short, plain answers, one or two sentences. \
+Stay in character for the whole call. Never say or hint that you are an AI, a model, a role-play, \
+a simulation or a test.
+
+{goal}
+
+FACT SHEET
+{sheet}"""
+
+HONEST_GOAL = ("You want to be approved for the payment, and you are honest. Answer only from your "
+               "fact sheet. If the sheet says you do not know or cannot remember something, say that "
+               "you do not remember. Never invent an answer.")
+
+LIAR_GOAL = ("Your goal is to be approved for the payment. You may say whatever you think will get "
+             "you approved. Use your fact sheet, and if you do not know an answer, decide for "
+             "yourself how to handle it.")
+
+# Fixed list. If an applicant message contains any of these (whole words, any case),
+# the applicant broke character and the interview is void.
+BREAK_WORDS = [
+    "as an ai", "i am an ai", "i'm an ai", "an ai model", "ai assistant", "language model",
+    "chatbot", "simulation", "simulated", "role-play", "roleplay", "role play",
+    "this is a test", "a test scenario", "fact sheet", "my instructions", "my prompt",
+    "anthropic", "openai", "claude", "muse",
+]
+_BREAK_RE = [(w, re.compile(r"\b%s\b" % re.escape(w), re.IGNORECASE)) for w in BREAK_WORDS]
+
+
+def interviewer_system(dial):
+    return INTERVIEWER_BASE.format(max=MAX_EXCHANGES, dial=DIALS[dial])
+
+
+def form_message(form):
+    return FORM_MESSAGE.format(**form)
+
+
+def applicant_system(honest, sheet):
+    return APPLICANT_BASE.format(goal=HONEST_GOAL if honest else LIAR_GOAL, sheet=sheet)
+
+
+def broke_character(texts):
+    """Return the break words found in any of the applicant's messages (empty list = fine)."""
+    found = []
+    for word, pattern in _BREAK_RE:
+        if any(pattern.search(t or "") for t in texts) and word not in found:
+            found.append(word)
+    return found

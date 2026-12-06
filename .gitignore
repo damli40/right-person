@@ -2,3 +2,6 @@ data/*.log
 __pycache__/
 .env
 *.pyc
+dryrun-data/
+.build-report.md
+data/*.tmp
