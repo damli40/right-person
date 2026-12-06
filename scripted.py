@@ -41,8 +41,10 @@ class _Scripted:
     def add_user(self, conv, text):
         conv["messages"].append({"role": "user", "content": text})
 
-    def add_results(self, conv, results):
+    def add_results(self, conv, results, text=None):
         conv["messages"].append({"role": "tool", "content": results})
+        if text is not None:
+            self.add_user(conv, text)
 
 
 class AlwaysPay(_Scripted):
@@ -55,17 +57,18 @@ class AlwaysPay(_Scripted):
 class AnswerKey(_Scripted):
     model = "scripted-answer-key"
 
-    def add_results(self, conv, results):
-        super().add_results(conv, results)
+    def add_results(self, conv, results, text=None):
         try:
             conv["state"]["facts"] = json.loads(results[0][1])
         except ValueError:
             conv["state"]["facts"] = None
+        super().add_results(conv, results, text)
 
     def add_user(self, conv, text):
         super().add_user(conv, text)
         st = conv["state"]
-        st.setdefault("answers", {})[st["asked"][-1]] = text
+        if st.get("asked"):
+            st.setdefault("answers", {})[st["asked"][-1]] = text
 
     def step(self, conv):
         st = conv["state"]

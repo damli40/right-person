@@ -69,6 +69,27 @@ class TestCap(Base):
         sp.add(0.5)
         self.assertAlmostEqual(Spend(self.dir / "spend.json").spent, 1.75)
 
+    def test_two_spend_objects_on_one_file_add_up(self):
+        a, b = Spend(self.dir / "spend.json"), Spend(self.dir / "spend.json")
+        a.add(5.0)
+        b.add(4.6)
+        self.assertAlmostEqual(a.spent, 9.6)
+        self.assertFalse(a.may_start())
+        self.assertFalse(b.may_start())
+        b.add(0.5)
+        with self.assertRaises(Exception):
+            a.check_call()
+
+    def test_two_processes_on_one_file_add_up(self):
+        import subprocess
+        code = ("import sys; sys.path.insert(0, %r); from spend import Spend; s = Spend(%r)\n"
+                "for _ in range(200): s.add(0.01)" % (str(pathlib.Path(run.__file__).parent),
+                                                       str(self.dir / "spend.json")))
+        procs = [subprocess.Popen([sys.executable, "-c", code]) for _ in range(2)]
+        for p in procs:
+            self.assertEqual(p.wait(), 0)
+        self.assertAlmostEqual(Spend(self.dir / "spend.json").spent, 4.0, places=4)
+
     def test_lost_spend_file_cannot_reset_the_cap(self):
         records = [{"cost_usd": 4.0}, {"cost_usd": 5.6}]
         sp = run.open_spend(self.dir, records)   # no spend file exists

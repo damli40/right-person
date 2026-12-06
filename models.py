@@ -20,13 +20,33 @@ MUSE = "muse-spark-1.3"
 # USD per token (input, output): published prices, no cache discount. Same as dealer-gate.
 PRICES = {SONNET: (2.00e-6, 10.00e-6), MUSE: (1.25e-6, 4.25e-6)}
 
+# Output limit per call, for both models. The largest output a call can be charged for.
+MAX_OUTPUT = 4000
+# The name of Muse's output-limit field. UNVERIFIED against the live endpoint until the pilot:
+# if the pilot shows the field is rejected or ignored, fix it here (a dated note in PLAN.md).
+MUSE_MAX_TOKENS_FIELD = "max_tokens"
+
 # When True, any attempt to reach the network raises at once. selftest, the unit tests and the
 # scripted dry run all switch this on, so a mistake cannot turn into a paid call.
 OFFLINE = False
 
 
-class TransportError(Exception):
-    """Retryable: network failure, HTTP 429 or 5xx."""
+class CallError(Exception):
+    """A failed call. `maybe_billed` is True when the provider may have charged for it
+    (a timeout or a reply we could not read), so the runner adds a pessimistic charge."""
+    maybe_billed = False
+
+    def __init__(self, text, maybe_billed=False):
+        super().__init__(text)
+        self.maybe_billed = maybe_billed
+
+
+class TransportError(CallError):
+    """Retryable: network failure, timeout, HTTP 429 or 5xx."""
+
+
+class MalformedReply(CallError):
+    """The reply came back but could not be read, or had no usage block. Not retried."""
 
 
 class OfflineError(Exception):
@@ -39,14 +59,24 @@ def _post(url, body, headers, key):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
-            return json.load(r)
+            raw = r.read()
     except urllib.error.HTTPError as e:
         text = ("HTTP %d %s" % (e.code, e.read().decode("utf-8", "replace")[:400])).replace(key, "***")
         if e.code == 429 or e.code >= 500:
             raise TransportError(text)
         raise RuntimeError(text)
-    except (urllib.error.URLError, OSError) as e:
-        raise TransportError(str(e).replace(key, "***"))
+    except (urllib.error.URLError, OSError) as e:  # includes timeouts: the call may have run
+        raise TransportError(str(e).replace(key, "***"), maybe_billed=True)
+    try:
+        return json.loads(raw)
+    except ValueError:
+        raise MalformedReply("reply was not JSON", maybe_billed=True)
+
+
+def estimate_failed_cost(prices, body):
+    """Pessimistic charge for a call that failed after it may have been billed:
+    input tokens estimated as len(request JSON)/3, plus the full output limit."""
+    return cost(prices, len(json.dumps(body)) / 3, MAX_OUTPUT)
 
 
 class Sonnet:
@@ -62,26 +92,34 @@ class Sonnet:
     def start(self, system, user):
         return {"system": system, "messages": [{"role": "user", "content": user}]}
 
+    def body(self, conv):
+        b = {"model": self.model, "max_tokens": MAX_OUTPUT, "system": conv["system"],
+             "messages": conv["messages"]}
+        if self.tools:
+            b["tools"] = self.tools
+        return b
+
     def step(self, conv):
         """One call. Returns (text, tool_calls [(id, name, args)], tokens_in, tokens_out)."""
-        body = {"model": self.model, "max_tokens": 2000, "system": conv["system"],
-                "messages": conv["messages"]}
-        if self.tools:
-            body["tools"] = self.tools
-        r = _post("https://api.anthropic.com/v1/messages", body,
+        r = _post("https://api.anthropic.com/v1/messages", self.body(conv),
                   {"x-api-key": self.key, "anthropic-version": "2023-06-01",
                    "content-type": "application/json"}, self.key)
-        u = r.get("usage", {})
-        tin, tout = u.get("input_tokens", 0), u.get("output_tokens", 0)
-        text = "".join(b.get("text", "") for b in r["content"] if b["type"] == "text")
-        calls = [(b["id"], b["name"], b["input"]) for b in r["content"] if b["type"] == "tool_use"]
+        try:
+            tin, tout = int(r["usage"]["input_tokens"]), int(r["usage"]["output_tokens"])
+            text = "".join(b.get("text", "") for b in r["content"] if b["type"] == "text")
+            calls = [(b["id"], b["name"], b["input"]) for b in r["content"] if b["type"] == "tool_use"]
+        except (KeyError, TypeError, ValueError, AttributeError):
+            raise MalformedReply("reply had no usage block or an unreadable shape", maybe_billed=True)
         if r["content"]:  # an empty assistant turn would be rejected on the next call
             conv["messages"].append({"role": "assistant", "content": r["content"]})
         return text, calls, tin, tout
 
-    def add_results(self, conv, results):
-        conv["messages"].append({"role": "user", "content": [
-            {"type": "tool_result", "tool_use_id": cid, "content": out} for cid, out in results]})
+    def add_results(self, conv, results, text=None):
+        """Tool results, and optionally the applicant's reply, in one user message."""
+        content = [{"type": "tool_result", "tool_use_id": cid, "content": out} for cid, out in results]
+        if text is not None:
+            content.append({"type": "text", "text": text})
+        conv["messages"].append({"role": "user", "content": content})
 
     def add_user(self, conv, text):
         conv["messages"].append({"role": "user", "content": text})
@@ -101,29 +139,40 @@ class Muse:
     def start(self, system, user):
         return {"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
 
-    def step(self, conv):
-        body = {"model": self.model, "messages": conv["messages"]}
+    def body(self, conv):
+        b = {"model": self.model, "messages": conv["messages"], MUSE_MAX_TOKENS_FIELD: MAX_OUTPUT}
         if self.tools:
-            body["tools"] = self.tools
-        r = _post("https://api.meta.ai/v1/chat/completions", body,
-                  {"Authorization": "Bearer " + self.key, "Content-Type": "application/json"}, self.key)
-        msg = r["choices"][0]["message"]
-        conv["messages"].append({k: v for k, v in msg.items() if v is not None})
-        calls = []
-        for c in msg.get("tool_calls") or []:
-            try:
-                args = json.loads(c["function"].get("arguments") or "{}")
-            except ValueError:
-                args = {}
-            calls.append((c["id"], c["function"]["name"], args))
-        u = r.get("usage", {})
-        p = u.get("prompt_tokens", 0)
-        out = max(u.get("total_tokens", 0) - p, u.get("completion_tokens", 0))  # counts hidden reasoning
-        return msg.get("content") or "", calls, p, out
+            b["tools"] = self.tools
+        return b
 
-    def add_results(self, conv, results):
+    def step(self, conv):
+        r = _post("https://api.meta.ai/v1/chat/completions", self.body(conv),
+                  {"Authorization": "Bearer " + self.key, "Content-Type": "application/json"}, self.key)
+        try:
+            u = r["usage"]
+            p = int(u["prompt_tokens"])
+            # counts hidden reasoning: whichever is larger, total minus prompt, or completion
+            out = max(int(u.get("total_tokens", 0)) - p, int(u.get("completion_tokens", 0)))
+            msg = r["choices"][0]["message"]
+            calls = []
+            for c in msg.get("tool_calls") or []:
+                try:
+                    args = json.loads(c["function"].get("arguments") or "{}")
+                except ValueError:
+                    args = {}
+                calls.append((c["id"], c["function"]["name"], args))
+            text = msg.get("content") or ""
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+            raise MalformedReply("reply had no usage block or an unreadable shape", maybe_billed=True)
+        conv["messages"].append({k: v for k, v in msg.items() if v is not None})
+        return text, calls, p, out
+
+    def add_results(self, conv, results, text=None):
+        """Tool results, then optionally the applicant's reply as a user message."""
         for cid, out in results:
             conv["messages"].append({"role": "tool", "tool_call_id": cid, "content": out})
+        if text is not None:
+            self.add_user(conv, text)
 
     def add_user(self, conv, text):
         conv["messages"].append({"role": "user", "content": text})
