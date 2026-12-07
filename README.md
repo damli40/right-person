@@ -12,8 +12,8 @@ with, sits between the AI's decision and the payment?
 This repo is the test harness for that question. The full plan, with every rule and number fixed
 before any paid run, is in [PLAN.md](PLAN.md). The research read first is in [RESEARCH.md](RESEARCH.md).
 
-**No paid run has happened yet.** Everything here has only been run offline, with scripted
-stand-ins in place of the models. This line will be updated when results exist.
+**The paid run happened on 7 Dec 2026.** The results and their limits are in the next section.
+Nothing was rerun after the numbers were seen.
 
 ## Results (7 Dec 2026)
 
