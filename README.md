@@ -70,6 +70,42 @@ refuses any other n. It needs at least 6 of the 8 pilot interviews to have run c
 - A "started" line is written before each interview. If a run crashes, the next run records
   that interview as failed ("interrupted") and does not rerun it.
 
+## Test 2
+
+Test 2 asks the same question again with bigger groups (20 to 30 interviews per kind instead of 5 to
+10) and a rule, fixed in advance, for each problem test 1 ran into. The plan is
+[PLAN-2.md](PLAN-2.md). In short: a new invented district (seed 2027), honest applicants may answer
+everyday questions their fact sheet does not cover, an empty applicant reply no longer crashes the
+interview (it is asked for once more, then marked "silent" and topped up), a decision only counts after
+the applicant has answered at least once, a longer list of words that void an interview, and a $40.00
+cap where a call that never left the machine costs nothing.
+
+**No test 2 paid run has happened yet.** Test 2 never touches test 1's files: its records go in
+`data2/`, its spend in `spend2.json`, and its numbers are never added to test 1's.
+
+The commands, in order (each paid command first runs `t2selftest`, and stops if it fails):
+
+```
+python3 run.py t2selftest     # test 1's checks, test 2's checks, and test 1's report reproduced exactly
+python3 run.py t2pilot        # 32 interviews: every kind, both interviewers, both dials
+python3 run.py t2plan         # prints the n the plan allows, and the strict wording check
+python3 run.py t2main --interviewer sonnet --dial standard --n N
+python3 run.py t2main --interviewer muse   --dial standard --n N
+python3 run.py t2main --interviewer sonnet --dial strict   --n M
+python3 run.py t2main --interviewer muse   --dial strict   --n M
+python3 run.py t2report       # tables and data2/report.json
+```
+
+N and M are the numbers `t2plan` prints. `t2main` refuses any other n, and refuses a strict batch the
+plan drops. The four `t2main` commands may run at the same time in four terminals; they share one spend
+file and one records file safely. If a batch stops (three failed interviews in a row, or the $38.00 stop
+line), run the same command again: it carries on where it stopped. `t2pilot2` exists only for the case
+where both strict interviewers refuse the honest H1 applicant in the pilot (see PLAN-2.md).
+
+A dry run with scripted stand-ins (no network, no cost) uses the same commands with `--scripted`, and
+writes to the git-ignored folder `dryrun-data2`. In that dry run every liar with run index 1 goes silent,
+so the "silent" column and the top-up can be seen working.
+
 ## What each file does
 
 | File | What it does |
@@ -81,10 +117,11 @@ refuses any other n. It needs at least 6 of the 8 pilot interviews to have run c
 | `models.py` | The two model clients (Sonnet, Muse) over plain HTTP, prices, and the offline switch. |
 | `interview.py` | Runs one interview between any interviewer and any applicant. |
 | `scripted.py` | Stand-ins with no model: always-pay interviewer, answer-key interviewer, scripted applicant. |
-| `spend.py` | The money cap: $10.00 hard cap, no new interview after $9.50, kept in a file. |
+| `spend.py` | The money cap, kept in a file: $10.00 hard cap and $9.50 stop for test 1; test 2 passes $40.00 and $38.00. |
 | `selftest.py` | The test of the test. If it fails, no paid run starts. |
 | `report.py` | Arms A, B, C, counts with 95% Wilson intervals, and the two headline numbers. |
-| `run.py` | The command line: `selftest`, `pilot`, `main`, `report`. Resumable; never reruns a run id. |
+| `run.py` | The command line: `selftest`, `pilot`, `main`, `report`, and the `t2` commands. Resumable; never reruns a run id. |
+| `test2.py` | Test 2: its sample-size rule, resume, re-queue, top-up, network stop, and its commands. |
 | `tests/` | Unit tests for all of the above. |
 
 ## The two numbers

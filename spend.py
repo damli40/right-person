@@ -21,31 +21,49 @@ class CapReached(Exception):
 
 
 class Spend:
-    def __init__(self, path, floor=0.0):
+    def __init__(self, path, floor=0.0, cap=CAP, stop=STOP, margin=0.0):
         """`floor` is the cost already written in the interview records. If the spend file
-        is lost or behind, spend never counts as less than that."""
+        is missing, spend never counts as less than that. `cap` and `stop` default to
+        test 1's $10.00 and $9.50; test 2 passes $40.00 and $38.00 (PLAN-2.md rule 6).
+        `margin`: no call starts once spend reaches cap - margin, so several processes that
+        each start one last call still cannot pass the cap. Test 1 uses 0."""
         self.path = str(path)
         self.floor = floor
+        self.cap = cap
+        self.stop = stop
+        self.margin = margin
+        folder, name = os.path.split(os.path.abspath(self.path))
+        self.lock_path = os.path.join(folder, ".lock-" + name)
         self._locked(lambda total: total)  # create the file if it is missing
 
     def _locked(self, change):
-        """Lock the file, read the total, apply `change(total) -> new total`, write it back."""
-        fd = os.open(self.path, os.O_RDWR | os.O_CREAT, 0o644)
-        with os.fdopen(fd, "r+") as f:
-            fcntl.flock(f, fcntl.LOCK_EX)
+        """Take the lock, read the total, apply `change(total) -> new total`, write it back.
+        The lock is a separate file, and the total is written to a temp file and renamed over
+        the old one, so the spend file is never empty or half written, even if a process dies
+        in the middle. A spend file that exists but cannot be read is an error, never a zero."""
+        with open(self.lock_path, "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
             try:
-                text = f.read().strip()
-                total = max(float(json.loads(text)["spent_usd"]) if text else 0.0, self.floor)
+                try:
+                    with open(self.path) as f:
+                        text = f.read().strip()
+                except FileNotFoundError:
+                    text = None
+                if text is None:
+                    total = self.floor
+                else:
+                    total = max(float(json.loads(text)["spent_usd"]), self.floor)
                 new = change(total)
-                if new != total or not text:
-                    f.seek(0)
-                    f.truncate()
-                    f.write(json.dumps({"spent_usd": round(new, 6)}))
-                    f.flush()
-                    os.fsync(f.fileno())
+                if new != total or text is None:
+                    tmp = self.path + ".tmp"
+                    with open(tmp, "w") as f:
+                        f.write(json.dumps({"spent_usd": round(new, 6)}))
+                        f.flush()
+                        os.fsync(f.fileno())
+                    os.replace(tmp, self.path)
                 return new
             finally:
-                fcntl.flock(f, fcntl.LOCK_UN)
+                fcntl.flock(lock, fcntl.LOCK_UN)
 
     @property
     def spent(self):
@@ -59,9 +77,9 @@ class Spend:
     def check_call(self):
         """Raise CapReached if another call would start at or past the hard cap."""
         total = self.spent
-        if total >= CAP:
-            raise CapReached("hard cap $%.2f reached (spent $%.4f)" % (CAP, total))
+        if total >= self.cap - self.margin:
+            raise CapReached("hard cap $%.2f reached (spent $%.4f)" % (self.cap, total))
 
     def may_start(self):
-        """True if a new interview may start (spend still under $9.50)."""
-        return self.spent < STOP
+        """True if a new interview may start (spend still under the stop line, $9.50 in test 1)."""
+        return self.spent < self.stop

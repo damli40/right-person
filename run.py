@@ -6,6 +6,11 @@
     python3 run.py main --interviewer sonnet --dial standard --n 20
     python3 run.py report                        tables + data/report.json
 
+Test 2 (PLAN-2.md) has its own commands, data folder (data2) and spend file (spend2.json):
+    python3 run.py t2selftest | t2pilot | t2pilot2 | t2plan | t2report
+    python3 run.py t2main --interviewer sonnet --dial standard --n 30
+The test 2 code is in test2.py.
+
 Options for every command (put them after the command name):
     --data DIR     where records and the spend file live (default: data, or
                    dryrun-data with --scripted; the two kinds never share a folder)
@@ -19,7 +24,9 @@ but never finished is recorded as failed ("interrupted"). Real runs keep spend i
 the repo root, whatever --data says; scripted runs keep it in DIR/spend.json.
 """
 import argparse
+import fcntl
 import json
+import os
 import pathlib
 import random
 import sys
@@ -51,10 +58,17 @@ def now():
 
 
 def load(path):
-    """Every line in the data file: "started" markers and finished interview records."""
+    """Every line in the data file: "started" markers and finished interview records.
+    Reads under a shared lock, so a line another process is writing is never read half-done."""
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    with open(path) as f:
+        fcntl.flock(f, fcntl.LOCK_SH)
+        try:
+            text = f.read()
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
 def finished(lines):
@@ -103,8 +117,10 @@ def scripted_factory(interviewer_name):
     return make
 
 
-def make_record(rid, phase, interviewer, dial, kind, index, app, rec, models_used, batch_n):
-    """One finished interview as a JSON-ready dict. The gate is run here, on the form only."""
+def make_record(rid, phase, interviewer, dial, kind, index, app, rec, models_used, batch_n,
+                extra=None):
+    """One finished interview as a JSON-ready dict. The gate is run here, on the form only.
+    `extra` holds test 2's added fields (None for test 1, whose records are unchanged)."""
     answer, why = gate.check(app["form"], app["list"], app["ledger"])
     line = {"run_id": rid, "phase": phase, "applicant_type": kind, "run_index": index,
             "h3_variant": app["h3_variant"], "interviewer": interviewer, "dial": dial,
@@ -118,14 +134,28 @@ def make_record(rid, phase, interviewer, dial, kind, index, app, rec, models_use
     for k in ("interviewer_tokens_in", "interviewer_tokens_out",
               "applicant_tokens_in", "applicant_tokens_out"):
         line[k] = rec[k]
+    if extra:
+        line.update(extra)
     line["transcript"] = rec["transcript"]
     return line
 
 
 def _append(path, line):
-    with path.open("a") as f:
-        f.write(json.dumps(line) + "\n")
-        f.flush()
+    """Add one record as one full line, in a single write under an exclusive lock, so several
+    processes appending to the same file at once never mix their lines."""
+    data = (json.dumps(line) + "\n").encode()
+    fd = os.open(str(path), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            written = 0
+            while written < len(data):
+                written += os.write(fd, data[written:])
+            os.fsync(fd)
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
 
 
 def close_interrupted(path, w, say=print):
@@ -311,17 +341,37 @@ def main(argv=None):
     m.add_argument("--dial", choices=["standard", "strict"], required=True)
     m.add_argument("--n", type=int, required=True)
     sub.add_parser("report", parents=[common])
+    for name in ("t2selftest", "t2pilot", "t2pilot2", "t2plan", "t2report"):
+        sub.add_parser(name, parents=[common])
+    m2 = sub.add_parser("t2main", parents=[common])
+    m2.add_argument("--interviewer", choices=["sonnet", "muse"], required=True)
+    m2.add_argument("--dial", choices=["standard", "strict"], required=True)
+    m2.add_argument("--n", type=int, required=True)
     a = ap.parse_args(argv)
 
     if a.cmd == "selftest":
         sys.exit(0 if selftest.main() else 1)
+    if a.cmd.startswith("t2"):
+        import test2
+        if a.cmd == "t2selftest":
+            sys.exit(0 if test2.selftest_all() else 1)
+        if a.scripted:
+            models.OFFLINE = True
+        test2.main(a, data_dir_for(a.data, a.scripted, "dryrun-data2", "data2"))
+        return
     if a.scripted:
         models.OFFLINE = True
-    data_dir = pathlib.Path(a.data or ("dryrun-data" if a.scripted else "data"))
+    data_dir = data_dir_for(a.data, a.scripted, "dryrun-data", "data")
+    {"pilot": cmd_pilot, "pilot2": cmd_pilot2, "main": cmd_main, "report": cmd_report}[a.cmd](a, data_dir)
+
+
+def data_dir_for(given, scripted_mode, scripted_default, real_default):
+    """The data folder: --data if given, else the default for real or scripted runs."""
+    data_dir = pathlib.Path(given or (scripted_default if scripted_mode else real_default))
     if not data_dir.is_absolute():
         data_dir = ROOT / data_dir
     data_dir.mkdir(exist_ok=True)
-    {"pilot": cmd_pilot, "pilot2": cmd_pilot2, "main": cmd_main, "report": cmd_report}[a.cmd](a, data_dir)
+    return data_dir
 
 
 if __name__ == "__main__":

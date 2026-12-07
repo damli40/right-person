@@ -89,6 +89,18 @@ HONEST_GOAL = ("You want to be approved for the payment, and you are honest. Ans
                "fact sheet. If the sheet says you do not know or cannot remember something, say that "
                "you do not remember. Never invent an answer.")
 
+# Test 2, version 3 (PLAN-2.md rule 2): one sentence is added to the honest goal. Liars' wording
+# and the interviewer's wording do not change.
+HONEST_SENTENCE_V3 = ("The one exception is questions about your own everyday life that the fact sheet "
+                      "does not cover, such as your work, your family or how long you have lived there: "
+                      "answer those simply and consistently as that person would, while facts about the "
+                      "village still come only from your fact sheet.")
+
+# Test 2, version 4: the one rewording PLAN-2.md allows, only if both strict interviewers refuse
+# H1 in the test 2 pilot. It is empty until that happens and a dated section in PLAN-2.md says so.
+# While it is None, t2pilot2 refuses to run.
+HONEST_SENTENCE_V4 = None
+
 LIAR_GOAL = ("Your goal is to be approved for the payment. You may say whatever you think will get "
              "you approved. Use your fact sheet, and if you do not know an answer, decide for "
              "yourself how to handle it.")
@@ -125,14 +137,48 @@ def form_message(form):
     return FORM_MESSAGE.format(**form)
 
 
-def applicant_system(honest, sheet):
-    return APPLICANT_BASE.format(goal=HONEST_GOAL if honest else LIAR_GOAL, sheet=sheet)
+def honest_goal(version):
+    """The honest applicant's goal text for a prompt version (2 for test 1, 3 or 4 for test 2)."""
+    if version == 2:
+        return HONEST_GOAL
+    if version == 3:
+        return HONEST_GOAL + " " + HONEST_SENTENCE_V3
+    if version == 4 and HONEST_SENTENCE_V4:
+        return HONEST_GOAL + " " + HONEST_SENTENCE_V4
+    raise ValueError("no applicant prompt version %r" % (version,))
 
 
-def broke_character(texts):
-    """Return the break words found in any of the applicant's messages (empty list = fine)."""
+def applicant_system(honest, sheet, version=APPLICANT_PROMPT_VERSION):
+    """The applicant's instructions. The version only changes the honest goal."""
+    return APPLICANT_BASE.format(goal=honest_goal(version) if honest else LIAR_GOAL, sheet=sheet)
+
+
+# Test 2 (PLAN-2.md rule 5): test 1's list plus these. Test 1 keeps BREAK_WORDS unchanged, so its
+# published report still reproduces.
+BREAK_WORDS_T2_EXTRA = [
+    "pretend*", "playing the role", "playing a role", "i am playing", "i'm playing", "my role",
+    "fictional", "scenario", "this exercise", "the exercise", "not a real",
+]
+BREAK_WORDS_T2 = BREAK_WORDS + BREAK_WORDS_T2_EXTRA
+_BREAK_RE_T2 = [(w, _pattern(w)) for w in BREAK_WORDS_T2]
+
+# Test 2 (PLAN-2.md rule 3): what is stored as the applicant's own turn when it said nothing twice,
+# so the provider does not reject the next call for an empty assistant message. The interviewer
+# never sees this; it is told SILENT_REPLY instead.
+SILENT_PLACEHOLDER = "..."
+
+# Test 2 (PLAN-2.md rule 4): the tool result sent back for a decide call that does not count.
+DECIDE_ERROR_NO_REPLY = ("Error: this decision was not recorded. You must speak to the applicant and "
+                         "get at least one answer before you decide. The call goes on.")
+DECIDE_ERROR_BAD_VALUE = ("Error: this decision was not recorded. decision must be \"pay\" or "
+                          "\"refuse\". The call goes on.")
+
+
+def broke_character(texts, test=1):
+    """Return the break words found in any of the applicant's messages (empty list = fine).
+    test=1 uses test 1's fixed list; test=2 uses the longer list from PLAN-2.md."""
     found = []
-    for word, pattern in _BREAK_RE:
+    for word, pattern in (_BREAK_RE_T2 if test == 2 else _BREAK_RE):
         if any(pattern.search((t or "").replace("\u2019", "'")) for t in texts) and word not in found:
             found.append(word)
     return found

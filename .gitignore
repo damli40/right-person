@@ -5,3 +5,7 @@ __pycache__/
 dryrun-data/
 .build-report.md
 data/*.tmp
+dryrun-data2/
+data2/*.log
+data2/*.tmp
+.lock-*

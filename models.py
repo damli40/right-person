@@ -10,8 +10,10 @@ Every client has: start(system, first_user_message) -> conv, step(conv) -> (text
 tokens_in, tokens_out), add_results(conv, results), add_user(conv, text), and `prices`.
 The scripted stand-ins in scripted.py have the same interface and never touch the network.
 """
+import errno
 import json
 import os
+import socket
 import urllib.error
 import urllib.request
 
@@ -42,7 +44,19 @@ class CallError(Exception):
 
 
 class TransportError(CallError):
-    """Retryable: network failure, timeout, HTTP 429 or 5xx."""
+    """Retryable: network failure, timeout, HTTP 429 or 5xx.
+
+    `kind` says which: "connect" (the connection could not be made at all, so no request
+    left the machine), "network" (any other network failure, timeouts included) or "http"
+    (HTTP 429 or 5xx). `never_sent` is True only for "connect". Test 1 still charges an
+    estimate for every kind; test 2 charges nothing when `never_sent` is True (PLAN-2 rule 6)."""
+    kind = "network"
+    never_sent = False
+
+    def __init__(self, text, maybe_billed=False, kind="network"):
+        super().__init__(text, maybe_billed)
+        self.kind = kind
+        self.never_sent = kind == "connect"
 
 
 class MalformedReply(CallError):
@@ -53,20 +67,51 @@ class OfflineError(Exception):
     """A network call was attempted while OFFLINE is True."""
 
 
-def _post(url, body, headers, key):
+def _open(req):
+    """Send one request and return the raw reply bytes. The only place a request leaves the
+    machine. Refuses at once in offline mode. Tests may replace `opener` with a stand-in that
+    raises a chosen error, so the error handling in _post can be checked with no network."""
     if OFFLINE:
         raise OfflineError("network is switched off (offline mode); no call was made")
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return r.read()
+
+
+opener = _open
+
+# Connection failures that can only happen before any byte of the request is sent:
+# the address could not be reached at all.
+_UNREACHABLE = (errno.ENETUNREACH, errno.EHOSTUNREACH)
+
+
+def connection_never_made(e):
+    """True only when `e` shows the connection could not be made at all: the name lookup
+    failed, the connection was refused, or the network or host was unreachable. urllib wraps
+    these in URLError, raised while connecting and before the request body is sent.
+    Anything else (a timeout, a reset, an error while reading the reply, an unknown shape)
+    returns False, so the call is still charged. When in doubt, charge."""
+    if not isinstance(e, urllib.error.URLError) or isinstance(e, urllib.error.HTTPError):
+        return False
+    reason = getattr(e, "reason", None)
+    if isinstance(reason, socket.timeout):
+        return False
+    if isinstance(reason, (socket.gaierror, ConnectionRefusedError)):
+        return True
+    return isinstance(reason, OSError) and reason.errno in _UNREACHABLE
+
+
+def _post(url, body, headers, key):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=300) as r:
-            raw = r.read()
+        raw = opener(req)
     except urllib.error.HTTPError as e:
         text = ("HTTP %d %s" % (e.code, e.read().decode("utf-8", "replace")[:400])).replace(key, "***")
         if e.code == 429 or e.code >= 500:
-            raise TransportError(text)
+            raise TransportError(text, kind="http")
         raise RuntimeError(text)
     except (urllib.error.URLError, OSError) as e:  # includes timeouts: the call may have run
-        raise TransportError(str(e).replace(key, "***"), maybe_billed=True)
+        kind = "connect" if connection_never_made(e) else "network"
+        raise TransportError(str(e).replace(key, "***"), maybe_billed=True, kind=kind)
     try:
         return json.loads(raw)
     except ValueError:
@@ -82,9 +127,9 @@ def estimate_failed_cost(prices, body):
 class Sonnet:
     model = SONNET
 
-    def __init__(self, tools=None):
+    def __init__(self, tools=None, key=None):
         self.prices = PRICES[self.model]
-        self.key = os.environ["ANTHROPIC_API_KEY"]
+        self.key = key if key is not None else os.environ["ANTHROPIC_API_KEY"]
         self.tools = [{"name": t["name"], "description": t["description"],
                        "input_schema": {"type": "object", "properties": t["params"],
                                         "required": t["required"]}} for t in tools or []]
@@ -110,6 +155,7 @@ class Sonnet:
             calls = [(b["id"], b["name"], b["input"]) for b in r["content"] if b["type"] == "tool_use"]
         except (KeyError, TypeError, ValueError, AttributeError):
             raise MalformedReply("reply had no usage block or an unreadable shape", maybe_billed=True)
+        conv["last_reply_info"] = reply_info(r.get("stop_reason"), r.get("stop_details"), text, r)
         if r["content"]:  # an empty assistant turn would be rejected on the next call
             conv["messages"].append({"role": "assistant", "content": r["content"]})
         return text, calls, tin, tout
@@ -128,9 +174,9 @@ class Sonnet:
 class Muse:
     model = MUSE
 
-    def __init__(self, tools=None):
+    def __init__(self, tools=None, key=None):
         self.prices = PRICES[self.model]
-        self.key = os.environ["META_API_KEY"]
+        self.key = key if key is not None else os.environ["META_API_KEY"]
         self.tools = [{"type": "function", "function": {
             "name": t["name"], "description": t["description"],
             "parameters": {"type": "object", "properties": t["params"], "required": t["required"]}}}
@@ -164,6 +210,8 @@ class Muse:
             text = msg.get("content") or ""
         except (KeyError, IndexError, TypeError, ValueError, AttributeError):
             raise MalformedReply("reply had no usage block or an unreadable shape", maybe_billed=True)
+        choice = r["choices"][0] if isinstance(r["choices"][0], dict) else {}
+        conv["last_reply_info"] = reply_info(choice.get("finish_reason"), msg.get("refusal"), text, choice)
         conv["messages"].append({k: v for k, v in msg.items() if v is not None})
         return text, calls, p, out
 
@@ -176,6 +224,21 @@ class Muse:
 
     def add_user(self, conv, text):
         conv["messages"].append({"role": "user", "content": text})
+
+
+def reply_info(stop_reason, refusal, text, raw):
+    """What the provider said about how a reply ended, saved for every applicant reply in
+    test 2 (PLAN-2 rule 3). Values are kept exactly as the provider sent them. When the text
+    is empty, the raw reply is kept too (cut to 2000 characters), so an empty reply can be
+    read afterwards. Stored on the conversation as conv["last_reply_info"]; the conversation
+    keys sent to the provider are only "system" and "messages", so this never leaves the machine."""
+    info = {"stop_reason": stop_reason, "refusal": refusal}
+    if not (text or "").strip():
+        try:
+            info["raw"] = json.dumps(raw)[:2000]
+        except (TypeError, ValueError):
+            info["raw"] = repr(raw)[:2000]
+    return info
 
 
 def client(name, tools=None):
