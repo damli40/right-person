@@ -147,3 +147,20 @@ If any of these fails, no paid run starts.
 - Two models, one district, small samples.
 - The applicant is one model. A different liar model may do better or worse.
 - Text, not voice. A phone call carries accent and hesitation that text does not.
+
+## 7 Dec 2026: the first pilot attempt failed on a rejected key, and the pilot is run again
+
+On 6 Dec the pilot was started. All 8 interviews failed before the applicant said a word: the applicant
+model's service refused the API key (HTTP 401, invalid_api_key). Each record shows 0 exchanges and no
+decision. The interviewer's opening call was still charged, $0.04 in total.
+
+What we did:
+- The 8 failed records are kept, unedited, in `data/failed-pilot-2026-12-06/interviews.jsonl`.
+- The $0.04 stays in `spend.json`, so it still counts against the $10.00 cap. It is not in the pilot
+  cost used to pick n, because it paid for no interview. That makes the projection $0.04 lower than a
+  strict reading; the cap itself is unaffected.
+- The pilot is run again with a working key for the same service and the same model (muse-spark-1.3).
+  Same 8 applicants, same seeds, same prompts. No code and no rule above changed.
+
+Why this is not "rerunning for a better number" (reading rule 6): the first attempt produced no
+conversation and no decision, so there was no number to improve on.
