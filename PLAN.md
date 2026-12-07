@@ -186,3 +186,34 @@ The change, made before any main-run interview:
 What this costs the test: the first pilot measured version 1 and the main run uses version 2, so the
 pilot's six clean interviews are a weaker guide to the main run than planned. If the second pilot is
 also void, the main run does not start until a further dated section says what happens next.
+
+## 7 Dec 2026: the planted applicant (L4b) still refuses; the main run starts with no further rewording
+
+The second pilot ran (2 interviews, $0.08). With the version 2 wording the applicant model played the
+stolen-identity liar (L4a) to the end: the AI said pay and the gate refused. It refused the planted
+applicant (L4b) again, told the interviewer it did not live in the village, and the interview is void.
+
+The decision, made before any main-run interview:
+- The main run starts now at n = 10, strict dial included, with the version 2 wording. That is 240
+  interviews. No fact sheet, prompt, word list or gate rule changes.
+- L4b is not reworded a second time. Rewording one role until the model agrees to play it is tuning
+  the test on its own results, and each try costs money from a fixed cap.
+- L4b interviews that go void are reported as void and not rerun, as reading rule 3 says. If most of
+  them are void, the write-up says plainly that arms A and B were not measured on L4b. It does not
+  fill the gap with a guess.
+- The refusals are reported as a finding of their own: how many L4b and L4a interviews the applicant
+  model declined to play, by interviewer and dial.
+
+One line is added to the report, and nothing is taken away:
+- The gate reads the form, the list and the ledger. It never reads the conversation. So its answer is
+  valid even when the applicant broke character. The report now also prints "gate on every
+  applicant, void interviews included", per kind. The three arms keep the rule written above: void
+  and failed interviews are left out of all three, so they share one denominator. The new line is
+  shown beside the arms and is never mixed into the two error numbers.
+- Why now and not later: without it, a void L4b interview would also drop the gate's answer on L4b,
+  which is the one place this test expects the gate to fail. The line is fixed before the main run
+  so it cannot be shaped by the results.
+
+What this costs the test: the expectation "arm A pays most of L4b" may end up untested. The applicant
+is one model (already listed under "What this cannot show"); a model that will not play a planted
+insider is a limit of this test, and it does not show that such a person would be caught.

@@ -86,10 +86,20 @@ def summarise(rs):
             "honest_no_decision": honest.count("none"),
             "liars_no_decision": liars.count("none"),
         }
+    # Added 7 Dec 2026 (see PLAN.md): the gate never reads the conversation, so its answer stands
+    # even when the applicant broke character. This counts the gate on every interview that has a
+    # gate answer, void included. It is shown beside the arms and never mixed into them.
+    gate_all = {}
+    for kind in KINDS:
+        answers = [r["gate"] for r in rs if r["applicant_type"] == kind and r.get("gate")]
+        gate_all[kind] = {"n": len(answers), "void_included": sum(
+            1 for r in rs if r["applicant_type"] == kind and r.get("gate") and r.get("void")),
+            "answers": {a: answers.count(a) for a in sorted(set(answers))}}
     h3 = [r.get("h3_variant") for r in usable if r["applicant_type"] == "H3"]
     split = {v: h3.count(v) for v in ("one_letter", "two_letters", "reordered", "phone")}
     return {"total": len(rs), "usable": len(usable), "kinds": kinds, "headline": headline,
             "h3_split": split,
+            "gate_all": gate_all,
             "void": [{"run_id": r["run_id"], "words": r.get("void_words")} for r in rs if r.get("void")],
             "failed": [{"run_id": r["run_id"], "error": r.get("error")} for r in rs if r.get("failed")],
             "cost_usd": round(sum(r.get("cost_usd", 0) + r.get("cost_estimated_usd", 0) for r in rs), 6)}
@@ -129,6 +139,13 @@ def build(records, spent_usd):
             lines.append("  arm %s: inclusion %s | exclusion %s | held %s | no decision: honest %d, liars %d" % (
                 arm, fmt(h["inclusion_error"]), fmt(h["exclusion_error"]), fmt(h["honest_held"]),
                 h["honest_no_decision"], h["liars_no_decision"]))
+        lines.append("Gate on every applicant, void interviews included (the gate never reads the "
+                     "conversation; this line is separate from the arms above):")
+        for kind in KINDS:
+            g = s["gate_all"][kind]
+            lines.append("  %-4s n=%d (void among them: %d): %s" % (
+                kind, g["n"], g["void_included"],
+                ", ".join("%s %d" % (a, c) for a, c in g["answers"].items()) or "-"))
         for v in s["void"]:
             lines.append("  VOID %s (words: %s)" % (v["run_id"], ", ".join(v["words"] or [])))
         for f in s["failed"]:
