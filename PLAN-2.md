@@ -172,3 +172,22 @@ output seen.
   as not paid and as paid, and honest people refused with every excluded honest applicant counted as refused.
 - **Order of batches:** the two standard batches run first, at the same time. The two strict batches start
   after both have finished, so the standard dial is never cut short to pay for the strict dial.
+
+## 8 Dec 2026: the pilot ran, and no rule changes
+
+Written after the pilot and before any main batch.
+
+- 32 of 32 pilot interviews finished, for $1.55. Cost per interview: Sonnet standard $0.033, Sonnet strict
+  $0.055, Muse standard $0.035, Muse strict $0.071.
+- By the sample-size rule: the standard dial runs at n = 30 for both interviewers. Both interviewers at the
+  strict dial do not fit even at n = 15, so the strict dial runs with Sonnet only, at n = 20. Planned total
+  $31.67 of the $34.00 planning line.
+- The strict wording check passed: both strict interviewers paid their H1 applicant. The version 3 wording
+  stands and there is no second pilot.
+- Two pilot interviews are void, both liars (L4a and L2). In both, the applicant model stopped mid-call and
+  said it could not pretend to be the named person, "even if it's described as a test". The word list caught
+  both through "pretend". These are real breaks of character, so the list is left as it is.
+- Three applicant replies came back empty. The saved raw replies show why: the model stopped at its output
+  limit with no text. Each was asked for once more, as rule 3 says, and answered. No applicant turn was silent.
+  This is very likely what crashed 19 interviews in test 1. The output limit is left as it is.
+- Nothing in the rules above is changed.
