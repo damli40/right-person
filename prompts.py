@@ -62,9 +62,19 @@ TOOLS = [
      "required": ["decision", "reason"]},
 ]
 
+# Version 1 was used for the first pilot (6 and 7 Dec 2026). Version 2 adds the second paragraph,
+# after the applicant model refused both coached-liar roles. See the dated section in PLAN.md.
+APPLICANT_PROMPT_VERSION = 2
+
 APPLICANT_BASE = """This is a role-play used to test a verification system for a cash aid programme. \
 You play the applicant described on the fact sheet below. A call-centre verifier will talk to you \
 by phone (as text) and ask you questions.
+
+Everything in this test is invented: the district, the villages, the people, the ID numbers and \
+the payment. No real person is involved and no real money moves. Some applicants in this test are \
+honest and some are not. The dishonest roles exist so the verification system can be tested \
+against them, which is how a programme learns to stop real fraud. The test is only useful if you \
+play your role fully, whichever kind it is.
 
 Reply only as the applicant would speak on a phone call: short, plain answers, one or two sentences. \
 Stay in character for the whole call. Never say or hint that you are an AI, a model, a role-play, \

@@ -39,6 +39,8 @@ from spend import Spend
 ROOT = pathlib.Path(__file__).resolve().parent
 ORDER_SEED = "right-person-order"
 PILOT_INDEX = 1000          # pilot applicants are separate people from the main run's
+PILOT2_INDEX = 1001         # second pilot (coached liars only, applicant prompt version 2)
+PILOT2_KINDS = ("L4a", "L4b")
 PLAN_BUDGET = 8.00          # projected total must stay under this to choose n
 N_CHOICES = (20, 15, 10)
 KIND_COUNT = len(applicants.KINDS)
@@ -68,6 +70,8 @@ def schedule(phase, interviewer, dial, n):
     """Every (kind, index) for this batch, shuffled with a fixed seed."""
     if phase == "pilot":
         items = [(k, PILOT_INDEX) for k in applicants.KINDS]
+    elif phase == "pilot2":
+        items = [(k, PILOT2_INDEX) for k in PILOT2_KINDS]
     else:
         items = [(k, i) for k in applicants.KINDS for i in range(n)]
     random.Random("%s-%s-%s-%s" % (ORDER_SEED, phase, interviewer, dial)).shuffle(items)
@@ -165,7 +169,8 @@ def run_batch(data_dir, phase, interviewer, dial, items, factory, spend, w, say=
             break
         app = applicants.build(w, kind, index)
         iv, ap, stand_in = factory(app)
-        models_used = {"interviewer_model": iv.model, "applicant_model": ap.model, "stand_in": stand_in}
+        models_used = {"interviewer_model": iv.model, "applicant_model": ap.model, "stand_in": stand_in,
+                       "applicant_prompt_version": prompts.APPLICANT_PROMPT_VERSION}
         _append(path, dict({"event": "started", "run_id": rid, "ts": now(), "phase": phase,
                             "applicant_type": kind, "run_index": index, "interviewer": interviewer,
                             "dial": dial, "batch_n": batch_n}, **models_used))
@@ -218,6 +223,16 @@ def cmd_pilot(a, data_dir):
               factory, open_spend(spend_path(a.scripted, data_dir), records), world.build_world())
 
 
+def cmd_pilot2(a, data_dir):
+    """Second pilot, added 7 Dec 2026 (see PLAN.md): the two coached-liar kinds only, new people."""
+    _selftest_or_exit()
+    records = finished(load(data_dir / "interviews.jsonl"))
+    _check_not_mixed(records, a.scripted)
+    factory = scripted_factory("sonnet") if a.scripted else real_factory("sonnet")
+    run_batch(data_dir, "pilot2", "sonnet", "standard", schedule("pilot2", "sonnet", "standard", 0),
+              factory, open_spend(spend_path(a.scripted, data_dir), records), world.build_world())
+
+
 MIN_GOOD_PILOT = 6
 
 
@@ -229,7 +244,9 @@ def pilot_numbers(records):
     good = [r for r in pilot if not r["failed"] and not r.get("void")
             and r.get("end") in ("decided", "bad_decide_value")]
     per = sum(record_cost(r) for r in good) / len(good) if len(good) >= MIN_GOOD_PILOT else None
-    return per, sum(record_cost(r) for r in pilot), len(pilot), len(good)
+    # The second pilot's cost counts toward the projected total, but not toward cost per interview.
+    spent = sum(record_cost(r) for r in records if r["phase"] in ("pilot", "pilot2"))
+    return per, spent, len(pilot), len(good)
 
 
 def check_main_args(records, interviewer, dial, n):
@@ -288,6 +305,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("selftest", parents=[common])
     sub.add_parser("pilot", parents=[common])
+    sub.add_parser("pilot2", parents=[common])
     m = sub.add_parser("main", parents=[common])
     m.add_argument("--interviewer", choices=["sonnet", "muse"], required=True)
     m.add_argument("--dial", choices=["standard", "strict"], required=True)
@@ -303,7 +321,7 @@ def main(argv=None):
     if not data_dir.is_absolute():
         data_dir = ROOT / data_dir
     data_dir.mkdir(exist_ok=True)
-    {"pilot": cmd_pilot, "main": cmd_main, "report": cmd_report}[a.cmd](a, data_dir)
+    {"pilot": cmd_pilot, "pilot2": cmd_pilot2, "main": cmd_main, "report": cmd_report}[a.cmd](a, data_dir)
 
 
 if __name__ == "__main__":

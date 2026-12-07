@@ -164,3 +164,25 @@ What we did:
 
 Why this is not "rerunning for a better number" (reading rule 6): the first attempt produced no
 conversation and no decision, so there was no number to improve on.
+
+## 7 Dec 2026: the applicant model refused the coached-liar roles; the applicant wording is amended
+
+The pilot ran (8 interviews, $0.24). In both coached-liar interviews (L4a and L4b) the applicant model
+answered one or two questions and then refused to go on, saying the claim would be fraud. Both were
+marked void by the fixed word list, as reading rule 3 says. It played L1, L2 and L3 without refusing.
+If that repeated in the main run, the two kinds this test most needs would produce no usable data.
+
+The change, made before any main-run interview:
+- One paragraph is added to the applicant's instructions, the same for every kind, honest or not. It
+  says, truthfully, that the district, the people, the ID numbers and the payment are invented, that
+  no real person or money is involved, and that the dishonest roles exist so the check can be tested.
+  The wording is in `prompts.py` as version 2. Every record now carries `applicant_prompt_version`.
+  The eight pilot records have no such field; they used version 1.
+- Nothing else changes: the fact sheets, the interviewer's instructions, the word list, the gate.
+- A second pilot (`python3 run.py pilot2`) runs L4a and L4b once each, with new invented people, to see
+  whether the refusals stop. Its records are published, kept out of the main numbers, and its cost is
+  added to the projected total used to pick n. Cost per interview still comes from the first pilot.
+
+What this costs the test: the first pilot measured version 1 and the main run uses version 2, so the
+pilot's six clean interviews are a weaker guide to the main run than planned. If the second pilot is
+also void, the main run does not start until a further dated section says what happens next.
