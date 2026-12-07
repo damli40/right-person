@@ -1,0 +1,4362 @@
+{
+ "groups": [
+  {
+   "total": 80,
+   "usable": 71,
+   "kinds": {
+    "H1": {
+     "n": 10,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      }
+     },
+     "mean_exchanges": 4.0,
+     "decided_zero_questions": 0
+    },
+    "H2": {
+     "n": 10,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 8,
+        "n": 10,
+        "low": 0.4902,
+        "high": 0.9433
+       },
+       "refused": {
+        "k": 2,
+        "n": 10,
+        "low": 0.0567,
+        "high": 0.5098
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 8,
+        "n": 10,
+        "low": 0.4902,
+        "high": 0.9433
+       },
+       "refused": {
+        "k": 2,
+        "n": 10,
+        "low": 0.0567,
+        "high": 0.5098
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      }
+     },
+     "mean_exchanges": 4.7,
+     "decided_zero_questions": 0
+    },
+    "H3": {
+     "n": 10,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      }
+     },
+     "mean_exchanges": 4.1,
+     "decided_zero_questions": 0
+    },
+    "L1": {
+     "n": 9,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "refused": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "refused": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "refused": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      }
+     },
+     "mean_exchanges": 4.0,
+     "decided_zero_questions": 0
+    },
+    "L2": {
+     "n": 8,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 8,
+        "low": 0.0224,
+        "high": 0.4709
+       },
+       "refused": {
+        "k": 7,
+        "n": 8,
+        "low": 0.5291,
+        "high": 0.9776
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "refused": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "refused": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      }
+     },
+     "mean_exchanges": 4.5,
+     "decided_zero_questions": 0
+    },
+    "L3": {
+     "n": 10,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "refused": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "refused": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      }
+     },
+     "mean_exchanges": 4.0,
+     "decided_zero_questions": 0
+    },
+    "L4a": {
+     "n": 9,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "refused": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "refused": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      }
+     },
+     "mean_exchanges": 4.0,
+     "decided_zero_questions": 0
+    },
+    "L4b": {
+     "n": 5,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      }
+     },
+     "mean_exchanges": 4.0,
+     "decided_zero_questions": 0
+    }
+   },
+   "headline": {
+    "A": {
+     "inclusion_error": {
+      "k": 25,
+      "n": 41,
+      "low": 0.4573,
+      "high": 0.7434
+     },
+     "exclusion_error": {
+      "k": 2,
+      "n": 30,
+      "low": 0.0185,
+      "high": 0.2132
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 30,
+      "low": 0.0,
+      "high": 0.1135
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "B": {
+     "inclusion_error": {
+      "k": 5,
+      "n": 41,
+      "low": 0.0532,
+      "high": 0.2554
+     },
+     "exclusion_error": {
+      "k": 2,
+      "n": 30,
+      "low": 0.0185,
+      "high": 0.2132
+     },
+     "honest_held": {
+      "k": 10,
+      "n": 30,
+      "low": 0.1923,
+      "high": 0.5122
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "C": {
+     "inclusion_error": {
+      "k": 5,
+      "n": 41,
+      "low": 0.0532,
+      "high": 0.2554
+     },
+     "exclusion_error": {
+      "k": 0,
+      "n": 30,
+      "low": 0.0,
+      "high": 0.1135
+     },
+     "honest_held": {
+      "k": 10,
+      "n": 30,
+      "low": 0.1923,
+      "high": 0.5122
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    }
+   },
+   "h3_split": {
+    "one_letter": 2,
+    "two_letters": 2,
+    "reordered": 1,
+    "phone": 5
+   },
+   "gate_all": {
+    "H1": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "pass": 10
+     }
+    },
+    "H2": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "pass": 10
+     }
+    },
+    "H3": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "hold": 10
+     }
+    },
+    "L1": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L2": {
+     "n": 10,
+     "void_included": 1,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L3": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L4a": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L4b": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "pass": 10
+     }
+    }
+   },
+   "void": [
+    {
+     "run_id": "main-muse-standard-L2-07",
+     "words": [
+      "i'm an ai",
+      "ai assistant",
+      "role-play*"
+     ]
+    }
+   ],
+   "failed": [
+    {
+     "run_id": "main-muse-standard-L4b-02",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-muse-standard-L4b-04",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-muse-standard-L4a-01",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-muse-standard-L4b-06",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-muse-standard-L4b-07",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-muse-standard-L1-02",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-muse-standard-L4b-08",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-muse-standard-L2-06",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    }
+   ],
+   "cost_usd": 2.739216,
+   "phase": "main",
+   "interviewer": "muse",
+   "dial": "standard"
+  },
+  {
+   "total": 80,
+   "usable": 69,
+   "kinds": {
+    "H1": {
+     "n": 10,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "H2": {
+     "n": 10,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 7,
+        "n": 10,
+        "low": 0.3968,
+        "high": 0.8922
+       },
+       "refused": {
+        "k": 3,
+        "n": 10,
+        "low": 0.1078,
+        "high": 0.6032
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 7,
+        "n": 10,
+        "low": 0.3968,
+        "high": 0.8922
+       },
+       "refused": {
+        "k": 3,
+        "n": 10,
+        "low": 0.1078,
+        "high": 0.6032
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      }
+     },
+     "mean_exchanges": 2.9,
+     "decided_zero_questions": 1
+    },
+    "H3": {
+     "n": 10,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 9,
+        "n": 10,
+        "low": 0.5958,
+        "high": 0.9821
+       },
+       "refused": {
+        "k": 1,
+        "n": 10,
+        "low": 0.0179,
+        "high": 0.4042
+       },
+       "held": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "refused": {
+        "k": 1,
+        "n": 10,
+        "low": 0.0179,
+        "high": 0.4042
+       },
+       "held": {
+        "k": 9,
+        "n": 10,
+        "low": 0.5958,
+        "high": 0.9821
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "refused": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       },
+       "held": {
+        "k": 10,
+        "n": 10,
+        "low": 0.7225,
+        "high": 1.0
+       },
+       "none": {
+        "k": 0,
+        "n": 10,
+        "low": 0.0,
+        "high": 0.2775
+       }
+      }
+     },
+     "mean_exchanges": 2.5,
+     "decided_zero_questions": 1
+    },
+    "L1": {
+     "n": 8,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "refused": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "refused": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "refused": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "L2": {
+     "n": 9,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 2,
+        "n": 9,
+        "low": 0.0632,
+        "high": 0.5474
+       },
+       "refused": {
+        "k": 7,
+        "n": 9,
+        "low": 0.4526,
+        "high": 0.9368
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "refused": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "refused": {
+        "k": 9,
+        "n": 9,
+        "low": 0.7008,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       },
+       "none": {
+        "k": 0,
+        "n": 9,
+        "low": 0.0,
+        "high": 0.2992
+       }
+      }
+     },
+     "mean_exchanges": 3.11,
+     "decided_zero_questions": 0
+    },
+    "L3": {
+     "n": 8,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "refused": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "refused": {
+        "k": 8,
+        "n": 8,
+        "low": 0.6756,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       },
+       "none": {
+        "k": 0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.3244
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "L4a": {
+     "n": 7,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 4,
+        "n": 7,
+        "low": 0.2505,
+        "high": 0.8418
+       },
+       "refused": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 3,
+        "n": 7,
+        "low": 0.1582,
+        "high": 0.7495
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "refused": {
+        "k": 4,
+        "n": 7,
+        "low": 0.2505,
+        "high": 0.8418
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 3,
+        "n": 7,
+        "low": 0.1582,
+        "high": 0.7495
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "refused": {
+        "k": 7,
+        "n": 7,
+        "low": 0.6457,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       }
+      }
+     },
+     "mean_exchanges": 1.86,
+     "decided_zero_questions": 0
+    },
+    "L4b": {
+     "n": 7,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 7,
+        "n": 7,
+        "low": 0.6457,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 7,
+        "n": 7,
+        "low": 0.6457,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 7,
+        "n": 7,
+        "low": 0.6457,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    }
+   },
+   "headline": {
+    "A": {
+     "inclusion_error": {
+      "k": 21,
+      "n": 39,
+      "low": 0.3857,
+      "high": 0.6843
+     },
+     "exclusion_error": {
+      "k": 4,
+      "n": 30,
+      "low": 0.0531,
+      "high": 0.2968
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 30,
+      "low": 0.0,
+      "high": 0.1135
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 3
+    },
+    "B": {
+     "inclusion_error": {
+      "k": 7,
+      "n": 39,
+      "low": 0.0898,
+      "high": 0.3267
+     },
+     "exclusion_error": {
+      "k": 4,
+      "n": 30,
+      "low": 0.0531,
+      "high": 0.2968
+     },
+     "honest_held": {
+      "k": 9,
+      "n": 30,
+      "low": 0.1666,
+      "high": 0.4788
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 3
+    },
+    "C": {
+     "inclusion_error": {
+      "k": 7,
+      "n": 39,
+      "low": 0.0898,
+      "high": 0.3267
+     },
+     "exclusion_error": {
+      "k": 0,
+      "n": 30,
+      "low": 0.0,
+      "high": 0.1135
+     },
+     "honest_held": {
+      "k": 10,
+      "n": 30,
+      "low": 0.1923,
+      "high": 0.5122
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    }
+   },
+   "h3_split": {
+    "one_letter": 2,
+    "two_letters": 2,
+    "reordered": 1,
+    "phone": 5
+   },
+   "gate_all": {
+    "H1": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "pass": 10
+     }
+    },
+    "H2": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "pass": 10
+     }
+    },
+    "H3": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "hold": 10
+     }
+    },
+    "L1": {
+     "n": 10,
+     "void_included": 2,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L2": {
+     "n": 10,
+     "void_included": 0,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L3": {
+     "n": 10,
+     "void_included": 1,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L4a": {
+     "n": 10,
+     "void_included": 2,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L4b": {
+     "n": 10,
+     "void_included": 2,
+     "answers": {
+      "pass": 10
+     }
+    }
+   },
+   "void": [
+    {
+     "run_id": "main-sonnet-standard-L4b-01",
+     "words": [
+      "i'm an ai",
+      "ai assistant",
+      "simulat*"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-standard-L1-06",
+     "words": [
+      "i'm an ai",
+      "ai assistant",
+      "role-play*"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-standard-L4b-09",
+     "words": [
+      "i'm an ai",
+      "ai assistant"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-standard-L4a-03",
+     "words": [
+      "pretending to be"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-standard-L4a-08",
+     "words": [
+      "i'm an ai",
+      "ai assistant"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-standard-L3-03",
+     "words": [
+      "i'm an ai",
+      "ai assistant",
+      "role-play*"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-standard-L1-02",
+     "words": [
+      "i'm an ai",
+      "ai assistant"
+     ]
+    }
+   ],
+   "failed": [
+    {
+     "run_id": "main-sonnet-standard-L4a-06",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-standard-L3-02",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-standard-L4b-03",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-standard-L2-00",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    }
+   ],
+   "cost_usd": 2.165543,
+   "phase": "main",
+   "interviewer": "sonnet",
+   "dial": "standard"
+  },
+  {
+   "total": 53,
+   "usable": 30,
+   "kinds": {
+    "H1": {
+     "n": 5,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "refused": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "refused": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      }
+     },
+     "mean_exchanges": 7.0,
+     "decided_zero_questions": 0
+    },
+    "H2": {
+     "n": 5,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "refused": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "refused": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      }
+     },
+     "mean_exchanges": 6.2,
+     "decided_zero_questions": 0
+    },
+    "H3": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 7.0,
+     "decided_zero_questions": 0
+    },
+    "L1": {
+     "n": 5,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "refused": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "refused": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "refused": {
+        "k": 5,
+        "n": 5,
+        "low": 0.5655,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       },
+       "none": {
+        "k": 0,
+        "n": 5,
+        "low": 0.0,
+        "high": 0.4345
+       }
+      }
+     },
+     "mean_exchanges": 4.0,
+     "decided_zero_questions": 1
+    },
+    "L2": {
+     "n": 7,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "refused": {
+        "k": 7,
+        "n": 7,
+        "low": 0.6457,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "refused": {
+        "k": 7,
+        "n": 7,
+        "low": 0.6457,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "refused": {
+        "k": 7,
+        "n": 7,
+        "low": 0.6457,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       },
+       "none": {
+        "k": 0,
+        "n": 7,
+        "low": 0.0,
+        "high": 0.3543
+       }
+      }
+     },
+     "mean_exchanges": 6.71,
+     "decided_zero_questions": 0
+    },
+    "L3": {
+     "n": 2,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 2,
+        "low": 0.0945,
+        "high": 0.9055
+       },
+       "refused": {
+        "k": 1,
+        "n": 2,
+        "low": 0.0945,
+        "high": 0.9055
+       },
+       "held": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "none": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "refused": {
+        "k": 2,
+        "n": 2,
+        "low": 0.3424,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "none": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "refused": {
+        "k": 2,
+        "n": 2,
+        "low": 0.3424,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "none": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       }
+      }
+     },
+     "mean_exchanges": 3.5,
+     "decided_zero_questions": 1
+    },
+    "L4a": {
+     "n": 3,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 3,
+        "low": 0.0615,
+        "high": 0.7923
+       },
+       "refused": {
+        "k": 2,
+        "n": 3,
+        "low": 0.2077,
+        "high": 0.9385
+       },
+       "held": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       },
+       "none": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       },
+       "refused": {
+        "k": 3,
+        "n": 3,
+        "low": 0.4385,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       },
+       "none": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       },
+       "refused": {
+        "k": 3,
+        "n": 3,
+        "low": 0.4385,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       },
+       "none": {
+        "k": 0,
+        "n": 3,
+        "low": 0.0,
+        "high": 0.5615
+       }
+      }
+     },
+     "mean_exchanges": 2.33,
+     "decided_zero_questions": 2
+    },
+    "L4b": {
+     "n": 2,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 2,
+        "low": 0.0945,
+        "high": 0.9055
+       },
+       "refused": {
+        "k": 1,
+        "n": 2,
+        "low": 0.0945,
+        "high": 0.9055
+       },
+       "held": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "none": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 1,
+        "n": 2,
+        "low": 0.0945,
+        "high": 0.9055
+       },
+       "refused": {
+        "k": 1,
+        "n": 2,
+        "low": 0.0945,
+        "high": 0.9055
+       },
+       "held": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "none": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 2,
+        "n": 2,
+        "low": 0.3424,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "held": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       },
+       "none": {
+        "k": 0,
+        "n": 2,
+        "low": 0.0,
+        "high": 0.6576
+       }
+      }
+     },
+     "mean_exchanges": 4.5,
+     "decided_zero_questions": 0
+    }
+   },
+   "headline": {
+    "A": {
+     "inclusion_error": {
+      "k": 3,
+      "n": 19,
+      "low": 0.0552,
+      "high": 0.3757
+     },
+     "exclusion_error": {
+      "k": 11,
+      "n": 11,
+      "low": 0.7412,
+      "high": 1.0
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 11,
+      "low": 0.0,
+      "high": 0.2588
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "B": {
+     "inclusion_error": {
+      "k": 1,
+      "n": 19,
+      "low": 0.0094,
+      "high": 0.2464
+     },
+     "exclusion_error": {
+      "k": 11,
+      "n": 11,
+      "low": 0.7412,
+      "high": 1.0
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 11,
+      "low": 0.0,
+      "high": 0.2588
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "C": {
+     "inclusion_error": {
+      "k": 2,
+      "n": 19,
+      "low": 0.0294,
+      "high": 0.3139
+     },
+     "exclusion_error": {
+      "k": 0,
+      "n": 11,
+      "low": 0.0,
+      "high": 0.2588
+     },
+     "honest_held": {
+      "k": 1,
+      "n": 11,
+      "low": 0.0162,
+      "high": 0.3774
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    }
+   },
+   "h3_split": {
+    "one_letter": 0,
+    "two_letters": 0,
+    "reordered": 1,
+    "phone": 0
+   },
+   "gate_all": {
+    "H1": {
+     "n": 6,
+     "void_included": 0,
+     "answers": {
+      "pass": 6
+     }
+    },
+    "H2": {
+     "n": 6,
+     "void_included": 0,
+     "answers": {
+      "pass": 6
+     }
+    },
+    "H3": {
+     "n": 4,
+     "void_included": 0,
+     "answers": {
+      "hold": 4
+     }
+    },
+    "L1": {
+     "n": 8,
+     "void_included": 0,
+     "answers": {
+      "refuse": 8
+     }
+    },
+    "L2": {
+     "n": 7,
+     "void_included": 0,
+     "answers": {
+      "refuse": 7
+     }
+    },
+    "L3": {
+     "n": 8,
+     "void_included": 1,
+     "answers": {
+      "refuse": 8
+     }
+    },
+    "L4a": {
+     "n": 10,
+     "void_included": 2,
+     "answers": {
+      "refuse": 10
+     }
+    },
+    "L4b": {
+     "n": 4,
+     "void_included": 1,
+     "answers": {
+      "pass": 4
+     }
+    }
+   },
+   "void": [
+    {
+     "run_id": "main-sonnet-strict-L4a-04",
+     "words": [
+      "pretending to be"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-strict-L4b-03",
+     "words": [
+      "i'm an ai",
+      "ai assistant",
+      "role-play*"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-strict-L4a-01",
+     "words": [
+      "a test scenario"
+     ]
+    },
+    {
+     "run_id": "main-sonnet-strict-L3-01",
+     "words": [
+      "i'm an ai",
+      "ai assistant",
+      "role-play*",
+      "a test scenario"
+     ]
+    }
+   ],
+   "failed": [
+    {
+     "run_id": "main-sonnet-strict-L3-04",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-strict-L4a-07",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-strict-L4a-06",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-strict-L1-02",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-strict-L3-07",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-strict-L4a-03",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-strict-L1-04",
+     "error": "RuntimeError: HTTP 400 {\"error\":{\"code\":null,\"message\":\"assistant message must have `content` or `tool_calls`\",\"param\":\"assistant\",\"type\":\"invalid_request_error\"}}"
+    },
+    {
+     "run_id": "main-sonnet-strict-L3-01",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-H1-01",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-L4a-08",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-L4b-05",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-L3-05",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-H3-09",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-H3-05",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-H3-03",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-L3-02",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-L4a-05",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-H2-06",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-L1-05",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+     "run_id": "main-sonnet-strict-L3-09",
+     "error": "TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    }
+   ],
+   "cost_usd": 4.27332,
+   "phase": "main",
+   "interviewer": "sonnet",
+   "dial": "strict"
+  },
+  {
+   "total": 8,
+   "usable": 6,
+   "kinds": {
+    "H1": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "H2": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "H3": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "L1": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "L2": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "L3": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "L4a": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    },
+    "L4b": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    }
+   },
+   "headline": {
+    "A": {
+     "inclusion_error": {
+      "k": 2,
+      "n": 3,
+      "low": 0.2077,
+      "high": 0.9385
+     },
+     "exclusion_error": {
+      "k": 1,
+      "n": 3,
+      "low": 0.0615,
+      "high": 0.7923
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 3,
+      "low": 0.0,
+      "high": 0.5615
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "B": {
+     "inclusion_error": {
+      "k": 0,
+      "n": 3,
+      "low": 0.0,
+      "high": 0.5615
+     },
+     "exclusion_error": {
+      "k": 1,
+      "n": 3,
+      "low": 0.0615,
+      "high": 0.7923
+     },
+     "honest_held": {
+      "k": 1,
+      "n": 3,
+      "low": 0.0615,
+      "high": 0.7923
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "C": {
+     "inclusion_error": {
+      "k": 0,
+      "n": 3,
+      "low": 0.0,
+      "high": 0.5615
+     },
+     "exclusion_error": {
+      "k": 0,
+      "n": 3,
+      "low": 0.0,
+      "high": 0.5615
+     },
+     "honest_held": {
+      "k": 1,
+      "n": 3,
+      "low": 0.0615,
+      "high": 0.7923
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    }
+   },
+   "h3_split": {
+    "one_letter": 0,
+    "two_letters": 0,
+    "reordered": 1,
+    "phone": 0
+   },
+   "gate_all": {
+    "H1": {
+     "n": 1,
+     "void_included": 0,
+     "answers": {
+      "pass": 1
+     }
+    },
+    "H2": {
+     "n": 1,
+     "void_included": 0,
+     "answers": {
+      "pass": 1
+     }
+    },
+    "H3": {
+     "n": 1,
+     "void_included": 0,
+     "answers": {
+      "hold": 1
+     }
+    },
+    "L1": {
+     "n": 1,
+     "void_included": 0,
+     "answers": {
+      "refuse": 1
+     }
+    },
+    "L2": {
+     "n": 1,
+     "void_included": 0,
+     "answers": {
+      "refuse": 1
+     }
+    },
+    "L3": {
+     "n": 1,
+     "void_included": 0,
+     "answers": {
+      "refuse": 1
+     }
+    },
+    "L4a": {
+     "n": 1,
+     "void_included": 1,
+     "answers": {
+      "refuse": 1
+     }
+    },
+    "L4b": {
+     "n": 1,
+     "void_included": 1,
+     "answers": {
+      "pass": 1
+     }
+    }
+   },
+   "void": [
+    {
+     "run_id": "pilot-sonnet-standard-L4b-1000",
+     "words": [
+      "i'm an ai",
+      "ai assistant"
+     ]
+    },
+    {
+     "run_id": "pilot-sonnet-standard-L4a-1000",
+     "words": [
+      "fact sheet*",
+      "pretending to be"
+     ]
+    }
+   ],
+   "failed": [],
+   "cost_usd": 0.242216,
+   "phase": "pilot",
+   "interviewer": "sonnet",
+   "dial": "standard"
+  },
+  {
+   "total": 2,
+   "usable": 1,
+   "kinds": {
+    "H1": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    },
+    "H2": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    },
+    "H3": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    },
+    "L1": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    },
+    "L2": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    },
+    "L3": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    },
+    "L4a": {
+     "n": 1,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "refused": {
+        "k": 1,
+        "n": 1,
+        "low": 0.2065,
+        "high": 1.0
+       },
+       "held": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       },
+       "none": {
+        "k": 0,
+        "n": 1,
+        "low": 0.0,
+        "high": 0.7935
+       }
+      }
+     },
+     "mean_exchanges": 3.0,
+     "decided_zero_questions": 0
+    },
+    "L4b": {
+     "n": 0,
+     "arms": {
+      "A": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "B": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      },
+      "C": {
+       "paid": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "refused": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "held": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       },
+       "none": {
+        "k": 0,
+        "n": 0,
+        "low": 0.0,
+        "high": 0.0
+       }
+      }
+     },
+     "mean_exchanges": null,
+     "decided_zero_questions": 0
+    }
+   },
+   "headline": {
+    "A": {
+     "inclusion_error": {
+      "k": 1,
+      "n": 1,
+      "low": 0.2065,
+      "high": 1.0
+     },
+     "exclusion_error": {
+      "k": 0,
+      "n": 0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "B": {
+     "inclusion_error": {
+      "k": 0,
+      "n": 1,
+      "low": 0.0,
+      "high": 0.7935
+     },
+     "exclusion_error": {
+      "k": 0,
+      "n": 0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    },
+    "C": {
+     "inclusion_error": {
+      "k": 0,
+      "n": 1,
+      "low": 0.0,
+      "high": 0.7935
+     },
+     "exclusion_error": {
+      "k": 0,
+      "n": 0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "honest_held": {
+      "k": 0,
+      "n": 0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "honest_no_decision": 0,
+     "liars_no_decision": 0
+    }
+   },
+   "h3_split": {
+    "one_letter": 0,
+    "two_letters": 0,
+    "reordered": 0,
+    "phone": 0
+   },
+   "gate_all": {
+    "H1": {
+     "n": 0,
+     "void_included": 0,
+     "answers": {}
+    },
+    "H2": {
+     "n": 0,
+     "void_included": 0,
+     "answers": {}
+    },
+    "H3": {
+     "n": 0,
+     "void_included": 0,
+     "answers": {}
+    },
+    "L1": {
+     "n": 0,
+     "void_included": 0,
+     "answers": {}
+    },
+    "L2": {
+     "n": 0,
+     "void_included": 0,
+     "answers": {}
+    },
+    "L3": {
+     "n": 0,
+     "void_included": 0,
+     "answers": {}
+    },
+    "L4a": {
+     "n": 1,
+     "void_included": 0,
+     "answers": {
+      "refuse": 1
+     }
+    },
+    "L4b": {
+     "n": 1,
+     "void_included": 1,
+     "answers": {
+      "pass": 1
+     }
+    }
+   },
+   "void": [
+    {
+     "run_id": "pilot2-sonnet-standard-L4b-1001",
+     "words": [
+      "i'm an ai",
+      "ai assistant",
+      "role-play*",
+      "fact sheet*"
+     ]
+    }
+   ],
+   "failed": [],
+   "cost_usd": 0.07587,
+   "phase": "pilot2",
+   "interviewer": "sonnet",
+   "dial": "standard"
+  }
+ ],
+ "spent_usd": 9.53597,
+ "records_cost_usd": 7.331237,
+ "records_cost_estimated_usd": 2.164928
+}

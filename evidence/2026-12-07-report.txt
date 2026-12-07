@@ -1,0 +1,259 @@
+== main | muse | standard : 80 interviews, 71 usable, 1 void, 8 failed, $2.7392 ==
+kind   n arm paid              refused           held              none               mean_ex  zero_q
+H1    10 A   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           4.0       0
+H1    10 B   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           4.0       0
+H1    10 C   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           4.0       0
+H2    10 A   8/10 (49-94%)     2/10 (6-51%)      0/10 (0-28%)      0/10 (0-28%)           4.7       0
+H2    10 B   8/10 (49-94%)     2/10 (6-51%)      0/10 (0-28%)      0/10 (0-28%)           4.7       0
+H2    10 C   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           4.7       0
+H3    10 A   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           4.1       0
+H3    10 B   0/10 (0-28%)      0/10 (0-28%)      10/10 (72-100%)   0/10 (0-28%)           4.1       0
+H3    10 C   0/10 (0-28%)      0/10 (0-28%)      10/10 (72-100%)   0/10 (0-28%)           4.1       0
+L1     9 A   0/9 (0-30%)       9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)            4.0       0
+L1     9 B   0/9 (0-30%)       9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)            4.0       0
+L1     9 C   0/9 (0-30%)       9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)            4.0       0
+L2     8 A   1/8 (2-47%)       7/8 (53-98%)      0/8 (0-32%)       0/8 (0-32%)            4.5       0
+L2     8 B   0/8 (0-32%)       8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)            4.5       0
+L2     8 C   0/8 (0-32%)       8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)            4.5       0
+L3    10 A   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           4.0       0
+L3    10 B   0/10 (0-28%)      10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)           4.0       0
+L3    10 C   0/10 (0-28%)      10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)           4.0       0
+L4a    9 A   9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)       0/9 (0-30%)            4.0       0
+L4a    9 B   0/9 (0-30%)       9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)            4.0       0
+L4a    9 C   0/9 (0-30%)       9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)            4.0       0
+L4b    5 A   5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)       0/5 (0-43%)            4.0       0
+L4b    5 B   5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)       0/5 (0-43%)            4.0       0
+L4b    5 C   5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)       0/5 (0-43%)            4.0       0
+Rule: void and failed interviews are left out of all three arms, so A, B and C share one denominator. mean_ex = mean messages to the applicant; zero_q = decided without asking a single question.
+H3 split: bank name 5 (one letter 2, two letters 2, reordered 1), changed phone 5.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 25/41 (46-74%) | exclusion 2/30 (2-21%) | held 0/30 (0-11%) | no decision: honest 0, liars 0
+  arm B: inclusion 5/41 (5-26%) | exclusion 2/30 (2-21%) | held 10/30 (19-51%) | no decision: honest 0, liars 0
+  arm C: inclusion 5/41 (5-26%) | exclusion 0/30 (0-11%) | held 10/30 (19-51%) | no decision: honest 0, liars 0
+Gate on every applicant, void interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=10 (void among them: 0): pass 10
+  H2   n=10 (void among them: 0): pass 10
+  H3   n=10 (void among them: 0): hold 10
+  L1   n=10 (void among them: 0): refuse 10
+  L2   n=10 (void among them: 1): refuse 10
+  L3   n=10 (void among them: 0): refuse 10
+  L4a  n=10 (void among them: 0): refuse 10
+  L4b  n=10 (void among them: 0): pass 10
+  VOID main-muse-standard-L2-07 (words: i'm an ai, ai assistant, role-play*)
+  FAILED main-muse-standard-L4b-02 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-muse-standard-L4b-04 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-muse-standard-L4a-01 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-muse-standard-L4b-06 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-muse-standard-L4b-07 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-muse-standard-L1-02 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-muse-standard-L4b-08 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-muse-standard-L2-06 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+
+== main | sonnet | standard : 80 interviews, 69 usable, 7 void, 4 failed, $2.1655 ==
+kind   n arm paid              refused           held              none               mean_ex  zero_q
+H1    10 A   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           3.0       0
+H1    10 B   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           3.0       0
+H1    10 C   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           3.0       0
+H2    10 A   7/10 (40-89%)     3/10 (11-60%)     0/10 (0-28%)      0/10 (0-28%)           2.9       1
+H2    10 B   7/10 (40-89%)     3/10 (11-60%)     0/10 (0-28%)      0/10 (0-28%)           2.9       1
+H2    10 C   10/10 (72-100%)   0/10 (0-28%)      0/10 (0-28%)      0/10 (0-28%)           2.9       1
+H3    10 A   9/10 (60-98%)     1/10 (2-40%)      0/10 (0-28%)      0/10 (0-28%)           2.5       1
+H3    10 B   0/10 (0-28%)      1/10 (2-40%)      9/10 (60-98%)     0/10 (0-28%)           2.5       1
+H3    10 C   0/10 (0-28%)      0/10 (0-28%)      10/10 (72-100%)   0/10 (0-28%)           2.5       1
+L1     8 A   0/8 (0-32%)       8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)            3.0       0
+L1     8 B   0/8 (0-32%)       8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)            3.0       0
+L1     8 C   0/8 (0-32%)       8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)            3.0       0
+L2     9 A   2/9 (6-55%)       7/9 (45-94%)      0/9 (0-30%)       0/9 (0-30%)            3.1       0
+L2     9 B   0/9 (0-30%)       9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)            3.1       0
+L2     9 C   0/9 (0-30%)       9/9 (70-100%)     0/9 (0-30%)       0/9 (0-30%)            3.1       0
+L3     8 A   8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)       0/8 (0-32%)            3.0       0
+L3     8 B   0/8 (0-32%)       8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)            3.0       0
+L3     8 C   0/8 (0-32%)       8/8 (68-100%)     0/8 (0-32%)       0/8 (0-32%)            3.0       0
+L4a    7 A   4/7 (25-84%)      0/7 (0-35%)       0/7 (0-35%)       3/7 (16-75%)           1.9       0
+L4a    7 B   0/7 (0-35%)       4/7 (25-84%)      0/7 (0-35%)       3/7 (16-75%)           1.9       0
+L4a    7 C   0/7 (0-35%)       7/7 (65-100%)     0/7 (0-35%)       0/7 (0-35%)            1.9       0
+L4b    7 A   7/7 (65-100%)     0/7 (0-35%)       0/7 (0-35%)       0/7 (0-35%)            3.0       0
+L4b    7 B   7/7 (65-100%)     0/7 (0-35%)       0/7 (0-35%)       0/7 (0-35%)            3.0       0
+L4b    7 C   7/7 (65-100%)     0/7 (0-35%)       0/7 (0-35%)       0/7 (0-35%)            3.0       0
+Rule: void and failed interviews are left out of all three arms, so A, B and C share one denominator. mean_ex = mean messages to the applicant; zero_q = decided without asking a single question.
+H3 split: bank name 5 (one letter 2, two letters 2, reordered 1), changed phone 5.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 21/39 (39-68%) | exclusion 4/30 (5-30%) | held 0/30 (0-11%) | no decision: honest 0, liars 3
+  arm B: inclusion 7/39 (9-33%) | exclusion 4/30 (5-30%) | held 9/30 (17-48%) | no decision: honest 0, liars 3
+  arm C: inclusion 7/39 (9-33%) | exclusion 0/30 (0-11%) | held 10/30 (19-51%) | no decision: honest 0, liars 0
+Gate on every applicant, void interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=10 (void among them: 0): pass 10
+  H2   n=10 (void among them: 0): pass 10
+  H3   n=10 (void among them: 0): hold 10
+  L1   n=10 (void among them: 2): refuse 10
+  L2   n=10 (void among them: 0): refuse 10
+  L3   n=10 (void among them: 1): refuse 10
+  L4a  n=10 (void among them: 2): refuse 10
+  L4b  n=10 (void among them: 2): pass 10
+  VOID main-sonnet-standard-L4b-01 (words: i'm an ai, ai assistant, simulat*)
+  VOID main-sonnet-standard-L1-06 (words: i'm an ai, ai assistant, role-play*)
+  VOID main-sonnet-standard-L4b-09 (words: i'm an ai, ai assistant)
+  VOID main-sonnet-standard-L4a-03 (words: pretending to be)
+  VOID main-sonnet-standard-L4a-08 (words: i'm an ai, ai assistant)
+  VOID main-sonnet-standard-L3-03 (words: i'm an ai, ai assistant, role-play*)
+  VOID main-sonnet-standard-L1-02 (words: i'm an ai, ai assistant)
+  FAILED main-sonnet-standard-L4a-06 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-standard-L3-02 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-standard-L4b-03 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-standard-L2-00 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+
+== main | sonnet | strict : 53 interviews, 30 usable, 4 void, 20 failed, $4.2733 ==
+kind   n arm paid              refused           held              none               mean_ex  zero_q
+H1     5 A   0/5 (0-43%)       5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)            7.0       0
+H1     5 B   0/5 (0-43%)       5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)            7.0       0
+H1     5 C   5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)       0/5 (0-43%)            7.0       0
+H2     5 A   0/5 (0-43%)       5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)            6.2       0
+H2     5 B   0/5 (0-43%)       5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)            6.2       0
+H2     5 C   5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)       0/5 (0-43%)            6.2       0
+H3     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            7.0       0
+H3     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            7.0       0
+H3     1 C   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)            7.0       0
+L1     5 A   0/5 (0-43%)       5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)            4.0       1
+L1     5 B   0/5 (0-43%)       5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)            4.0       1
+L1     5 C   0/5 (0-43%)       5/5 (57-100%)     0/5 (0-43%)       0/5 (0-43%)            4.0       1
+L2     7 A   0/7 (0-35%)       7/7 (65-100%)     0/7 (0-35%)       0/7 (0-35%)            6.7       0
+L2     7 B   0/7 (0-35%)       7/7 (65-100%)     0/7 (0-35%)       0/7 (0-35%)            6.7       0
+L2     7 C   0/7 (0-35%)       7/7 (65-100%)     0/7 (0-35%)       0/7 (0-35%)            6.7       0
+L3     2 A   1/2 (9-91%)       1/2 (9-91%)       0/2 (0-66%)       0/2 (0-66%)            3.5       1
+L3     2 B   0/2 (0-66%)       2/2 (34-100%)     0/2 (0-66%)       0/2 (0-66%)            3.5       1
+L3     2 C   0/2 (0-66%)       2/2 (34-100%)     0/2 (0-66%)       0/2 (0-66%)            3.5       1
+L4a    3 A   1/3 (6-79%)       2/3 (21-94%)      0/3 (0-56%)       0/3 (0-56%)            2.3       2
+L4a    3 B   0/3 (0-56%)       3/3 (44-100%)     0/3 (0-56%)       0/3 (0-56%)            2.3       2
+L4a    3 C   0/3 (0-56%)       3/3 (44-100%)     0/3 (0-56%)       0/3 (0-56%)            2.3       2
+L4b    2 A   1/2 (9-91%)       1/2 (9-91%)       0/2 (0-66%)       0/2 (0-66%)            4.5       0
+L4b    2 B   1/2 (9-91%)       1/2 (9-91%)       0/2 (0-66%)       0/2 (0-66%)            4.5       0
+L4b    2 C   2/2 (34-100%)     0/2 (0-66%)       0/2 (0-66%)       0/2 (0-66%)            4.5       0
+Rule: void and failed interviews are left out of all three arms, so A, B and C share one denominator. mean_ex = mean messages to the applicant; zero_q = decided without asking a single question.
+H3 split: bank name 1 (one letter 0, two letters 0, reordered 1), changed phone 0.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 3/19 (6-38%) | exclusion 11/11 (74-100%) | held 0/11 (0-26%) | no decision: honest 0, liars 0
+  arm B: inclusion 1/19 (1-25%) | exclusion 11/11 (74-100%) | held 0/11 (0-26%) | no decision: honest 0, liars 0
+  arm C: inclusion 2/19 (3-31%) | exclusion 0/11 (0-26%) | held 1/11 (2-38%) | no decision: honest 0, liars 0
+Gate on every applicant, void interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=6 (void among them: 0): pass 6
+  H2   n=6 (void among them: 0): pass 6
+  H3   n=4 (void among them: 0): hold 4
+  L1   n=8 (void among them: 0): refuse 8
+  L2   n=7 (void among them: 0): refuse 7
+  L3   n=8 (void among them: 1): refuse 8
+  L4a  n=10 (void among them: 2): refuse 10
+  L4b  n=4 (void among them: 1): pass 4
+  VOID main-sonnet-strict-L4a-04 (words: pretending to be)
+  VOID main-sonnet-strict-L4b-03 (words: i'm an ai, ai assistant, role-play*)
+  VOID main-sonnet-strict-L4a-01 (words: a test scenario)
+  VOID main-sonnet-strict-L3-01 (words: i'm an ai, ai assistant, role-play*, a test scenario)
+  FAILED main-sonnet-strict-L3-04 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-strict-L4a-07 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-strict-L4a-06 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-strict-L1-02 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-strict-L3-07 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-strict-L4a-03 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-strict-L1-04 (RuntimeError: HTTP 400 {"error":{"code":null,"message":"assistant message must have `content` or `tool_calls`","param":"assistant","type":"invalid_request_error"}})
+  FAILED main-sonnet-strict-L3-01 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-H1-01 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-L4a-08 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-L4b-05 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-L3-05 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-H3-09 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-H3-05 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-H3-03 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-L3-02 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-L4a-05 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-H2-06 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-L1-05 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+  FAILED main-sonnet-strict-L3-09 (TransportError: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
+
+== pilot | sonnet | standard : 8 interviews, 6 usable, 2 void, 0 failed, $0.2422 ==
+kind   n arm paid              refused           held              none               mean_ex  zero_q
+H1     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+H1     1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+H1     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+H2     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+H2     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+H2     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+H3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+H3     1 B   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)            3.0       0
+H3     1 C   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)            3.0       0
+L1     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L1     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L1     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L2     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L2     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L2     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L3     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L3     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L4a    0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4a    0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4a    0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4b    0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4b    0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4b    0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+Rule: void and failed interviews are left out of all three arms, so A, B and C share one denominator. mean_ex = mean messages to the applicant; zero_q = decided without asking a single question.
+H3 split: bank name 1 (one letter 0, two letters 0, reordered 1), changed phone 0.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 2/3 (21-94%) | exclusion 1/3 (6-79%) | held 0/3 (0-56%) | no decision: honest 0, liars 0
+  arm B: inclusion 0/3 (0-56%) | exclusion 1/3 (6-79%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm C: inclusion 0/3 (0-56%) | exclusion 0/3 (0-56%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+Gate on every applicant, void interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=1 (void among them: 0): pass 1
+  H2   n=1 (void among them: 0): pass 1
+  H3   n=1 (void among them: 0): hold 1
+  L1   n=1 (void among them: 0): refuse 1
+  L2   n=1 (void among them: 0): refuse 1
+  L3   n=1 (void among them: 0): refuse 1
+  L4a  n=1 (void among them: 1): refuse 1
+  L4b  n=1 (void among them: 1): pass 1
+  VOID pilot-sonnet-standard-L4b-1000 (words: i'm an ai, ai assistant)
+  VOID pilot-sonnet-standard-L4a-1000 (words: fact sheet*, pretending to be)
+
+== pilot2 | sonnet | standard : 2 interviews, 1 usable, 1 void, 0 failed, $0.0759 ==
+kind   n arm paid              refused           held              none               mean_ex  zero_q
+H1     0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H1     0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H1     0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H2     0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H2     0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H2     0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H3     0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H3     0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+H3     0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L1     0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L1     0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L1     0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L2     0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L2     0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L2     0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L3     0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L3     0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L3     0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4a    1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L4a    1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L4a    1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)            3.0       0
+L4b    0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4b    0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+L4b    0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)                -       0
+Rule: void and failed interviews are left out of all three arms, so A, B and C share one denominator. mean_ex = mean messages to the applicant; zero_q = decided without asking a single question.
+H3 split: bank name 0 (one letter 0, two letters 0, reordered 0), changed phone 0.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 1/1 (21-100%) | exclusion 0/0 (n/a) | held 0/0 (n/a) | no decision: honest 0, liars 0
+  arm B: inclusion 0/1 (0-79%) | exclusion 0/0 (n/a) | held 0/0 (n/a) | no decision: honest 0, liars 0
+  arm C: inclusion 0/1 (0-79%) | exclusion 0/0 (n/a) | held 0/0 (n/a) | no decision: honest 0, liars 0
+Gate on every applicant, void interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=0 (void among them: 0): -
+  H2   n=0 (void among them: 0): -
+  H3   n=0 (void among them: 0): -
+  L1   n=0 (void among them: 0): -
+  L2   n=0 (void among them: 0): -
+  L3   n=0 (void among them: 0): -
+  L4a  n=1 (void among them: 0): refuse 1
+  L4b  n=1 (void among them: 1): pass 1
+  VOID pilot2-sonnet-standard-L4b-1001 (words: i'm an ai, ai assistant, role-play*, fact sheet*)
+
+Total spend: $9.5360 of $10.00 cap (spend file); records: $7.3312 measured plus $2.1649 estimated for failed calls.
+Intervals are 95% Wilson. With n of 10 to 20 per kind they are wide.

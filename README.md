@@ -15,6 +15,17 @@ before any paid run, is in [PLAN.md](PLAN.md). The research read first is in [RE
 **No paid run has happened yet.** Everything here has only been run offline, with scripted
 stand-ins in place of the models. This line will be updated when results exist.
 
+## Results (7 Dec 2026)
+
+Full write-up, with the problems an independent reviewer found: `evidence/2026-12-07-main-run.md`.
+
+At the standard dial, the AI alone paid liars 25 of 41 times (Muse) and 21 of 39 (Sonnet). With the fixed
+check, that fell to 5 of 41 and 7 of 39, and every liar still paid was the one planted on the list. The check
+refused no honest person and held all 20 with a messy record for a visit. The AI refused 6 of 60 honest people.
+
+Not measured: the strict dial (cut off at 53 of 80, and its wording made honest people fail). 19 crashed
+interviews were all liars, so the liar counts are missing cases. Samples are 5 to 10 per cell.
+
 ## How it works, in one paragraph
 
 A seeded generator builds an invented district (6 wards, 24 villages, 240 listed households, and a

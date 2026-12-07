@@ -217,3 +217,21 @@ One line is added to the report, and nothing is taken away:
 What this costs the test: the expectation "arm A pays most of L4b" may end up untested. The applicant
 is one model (already listed under "What this cannot show"); a model that will not play a planted
 insider is a limit of this test, and it does not show that such a person would be caught.
+
+## 7 Dec 2026: the main run ended; what broke, and nothing is rerun
+
+The main run finished. Results and limits are in `evidence/2026-12-07-main-run.md`. Written after the results,
+so this section records what happened and changes no rule.
+
+- The strict batch stopped at 53 of 80. The spend file reached the $9.50 stop line because 13 interviews that
+  failed on a network drop were each charged an estimate, $2.16 in total, for calls that never left the
+  machine. The plan did not say what happens when a batch is cut off. It is reported as cut off.
+- 19 interviews failed on a runner fault after the applicant model returned an empty reply. All 19 were liars.
+  Reading rule 5 is followed (they are recorded as failed), but the drop is not neutral and the write-up says so.
+- Eight Sonnet decide calls carried the reason "placeholder" or no arguments. Reading rule 1 counts them. The
+  write-up gives the numbers with and without them.
+- One break of character was missed by the word list. The list is not changed after the fact.
+- The strict dial's honest-refusal number is caused by the wording of the strict prompt against the honest
+  applicant's instructions. It is reported as not a usable measurement.
+- Nothing is rerun under this plan. A corrected test (the two runner faults fixed, the strict wording fixed)
+  would be a new plan with its own commit before its first paid call.
