@@ -80,7 +80,11 @@ interview (it is asked for once more, then marked "silent" and topped up), a dec
 the applicant has answered at least once, a longer list of words that void an interview, and a $40.00
 cap where a call that never left the machine costs nothing.
 
-**No test 2 paid run has happened yet.** Test 2 never touches test 1's files: its records go in
+**Test 2 ran on 8 Dec 2026** (674 main interviews, $29.84). The numbers, and the problems four reviewers
+found in them, are in [evidence/2026-12-08-test2-run.md](evidence/2026-12-08-test2-run.md). In short: a
+coached liar who stayed in role was paid by the AI 177 times in 178; the check in code let through only
+the applicant planted on the list and refused no honest applicant; and the model playing the applicant
+often refused to play a liar, which the word list did not always catch. Test 2 never touches test 1's files: its records go in
 `data2/`, its spend in `spend2.json`, and its numbers are never added to test 1's.
 
 The commands, in order (each paid command first runs `t2selftest`, and stops if it fails):
