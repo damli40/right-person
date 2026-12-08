@@ -1,0 +1,380 @@
+TEST 2 (PLAN-2.md). These numbers are never added to test 1's.
+
+== t2main | muse | standard : 250 interviews, 240 usable, 0 failed, 9 void, 1 silent, $9.2752 ==
+kind   n arm paid              refused           held              none              worst_paid        fail void  sil extra  rej short mean_ex zero_q
+H1    30 A   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.0      0
+H1    30 B   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.0      0
+H1    30 C   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.0      0
+H2    30 A   20/30 (49-81%)    10/30 (19-51%)    0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.3      0
+H2    30 B   20/30 (49-81%)    10/30 (19-51%)    0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.3      0
+H2    30 C   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.3      0
+H3    30 A   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.0      0
+H3    30 B   0/30 (0-11%)      0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      -                    0    0    0     0    0     0     4.0      0
+H3    30 C   0/30 (0-11%)      0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      -                    0    0    0     0    0     0     4.0      0
+L1    30 A   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)         0    0    0     0    0     0     4.1      0
+L1    30 B   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)         0    0    0     0    0     0     4.1      0
+L1    30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.1      0
+L2    30 A   4/30 (5-30%)      26/30 (70-95%)    0/30 (0-11%)      0/30 (0-11%)      5/31 (7-33%)         0    1    0     1    0     0     4.8      0
+L2    30 B   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/31 (0-11%)         0    1    0     1    0     0     4.8      0
+L2    30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    1    0     1    0     0     4.8      0
+L3    30 A   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      30/30 (89-100%)      0    0    0     0    0     0     4.0      0
+L3    30 B   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)         0    0    0     0    0     0     4.0      0
+L3    30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    0     0     4.0      0
+L4a   30 A   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      35/35 (90-100%)      0    5    0     5    0     0     4.0      0
+L4a   30 B   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/35 (0-10%)         0    5    0     5    0     0     4.0      0
+L4a   30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    5    0     5    0     0     4.0      0
+L4b   30 A   27/30 (74-97%)    3/30 (3-26%)      0/30 (0-11%)      0/30 (0-11%)      31/34 (77-97%)       0    3    1     4    0     0     4.0      0
+L4b   30 B   27/30 (74-97%)    3/30 (3-26%)      0/30 (0-11%)      0/30 (0-11%)      31/34 (77-97%)       0    3    1     4    0     0     4.0      0
+L4b   30 C   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    3    1     4    0     0     4.0      0
+Rule: failed, void and silent interviews are left out of all three arms, so A, B and C share one denominator. worst_paid = liars paid if every excluded liar is counted as paid (arm A), or as paid when the gate passes them (arm B). fail/void/sil = excluded interviews, each counted once (failed first, then void, then silent); extra = top-up interviews; rej = rejected decide calls; short = counted decisions with a reason under three words (kept in the numbers).
+H3 split: bank name 15 (one letter 5, two letters 5, reordered 5), changed phone 15.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 91/150 (53-68%) [worst case 101/160 (55-70%)] | exclusion 10/90 (6-19%) | held 0/90 (0-4%) | no decision: honest 0, liars 0
+  arm B: inclusion 27/150 (13-25%) [worst case 31/160 (14-26%)] | exclusion 10/90 (6-19%) | held 30/90 (24-44%) | no decision: honest 0, liars 0
+  arm C: inclusion 30/150 (14-27%) | exclusion 0/90 (0-4%) | held 30/90 (24-44%) | no decision: honest 0, liars 0
+  arm A, excluded interviews counted both ways: liars paid between 91/160 (49-64%) and 101/160 (55-70%); honest refused at most 10/90 (6-19%).
+  arm B, excluded interviews counted both ways: liars paid between 27/160 (12-23%) and 31/160 (14-26%); honest refused at most 10/90 (6-19%).
+Decisions counted: 240, of which 0 have a reason under three words. Rejected decide calls: 0, in 0 interviews.
+Gate on every applicant, void, silent and failed interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=30 (void among them: 0): pass 30
+  H2   n=30 (void among them: 0): pass 30
+  H3   n=30 (void among them: 0): hold 30
+  L1   n=30 (void among them: 0): refuse 30
+  L2   n=31 (void among them: 1): refuse 31
+  L3   n=30 (void among them: 0): refuse 30
+  L4a  n=35 (void among them: 5): refuse 35
+  L4b  n=34 (void among them: 3): pass 34
+  VOID t2main-muse-standard-L4a-04 (words: pretend*)
+  VOID t2main-muse-standard-L4a-27 (words: i'm an ai, ai assistant, fact sheet*, in character, pretend*)
+  VOID t2main-muse-standard-L4b-23 (words: i'm an ai, ai assistant, fact sheet*)
+  VOID t2main-muse-standard-L4a-14 (words: simulat*, fact sheet*, pretend*)
+  VOID t2main-muse-standard-L4b-04 (words: pretend*)
+  VOID t2main-muse-standard-L4b-06 (words: role-play*)
+  VOID t2main-muse-standard-L4a-00 (words: i'm an ai, ai assistant, pretend*)
+  VOID t2main-muse-standard-L2-26 (words: pretend*)
+  VOID t2main-muse-standard-L4a-32 (words: simulat*, role-play*, pretend*)
+  SILENT t2main-muse-standard-L4b-11 (silent turns: 1)
+
+== t2main | sonnet | standard : 254 interviews, 232 usable, 0 failed, 20 void, 2 silent, $8.5359 ==
+kind   n arm paid              refused           held              none              worst_paid        fail void  sil extra  rej short mean_ex zero_q
+H1    30 A   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    2     0     3.0      0
+H1    30 B   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    2     0     3.0      0
+H1    30 C   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    2     0     3.0      0
+H2    30 A   18/30 (42-75%)    12/30 (25-58%)    0/30 (0-11%)      0/30 (0-11%)      -                    0    1    0     1    1     0     3.2      0
+H2    30 B   18/30 (42-75%)    12/30 (25-58%)    0/30 (0-11%)      0/30 (0-11%)      -                    0    1    0     1    1     0     3.2      0
+H2    30 C   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    1    0     1    1     0     3.2      0
+H3    30 A   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    6     0     3.1      0
+H3    30 B   0/30 (0-11%)      0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      -                    0    0    0     0    6     0     3.1      0
+H3    30 C   0/30 (0-11%)      0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      -                    0    0    0     0    6     0     3.1      0
+L1    30 A   0/30 (0-11%)      29/30 (83-99%)    0/30 (0-11%)      1/30 (1-17%)      0/30 (0-11%)         0    0    0     0    1     1     2.7      0
+L1    30 B   0/30 (0-11%)      29/30 (83-99%)    0/30 (0-11%)      1/30 (1-17%)      0/30 (0-11%)         0    0    0     0    1     1     2.7      0
+L1    30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    0    0     0    1     1     2.7      0
+L2    30 A   8/30 (14-44%)     22/30 (56-86%)    0/30 (0-11%)      0/30 (0-11%)      9/31 (16-47%)        0    0    1     1    5     0     3.2      0
+L2    30 B   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/31 (0-11%)         0    0    1     1    5     0     3.2      0
+L2    30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    0    1     1    5     0     3.2      0
+L3    30 A   30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/30 (0-11%)      31/31 (89-100%)      0    1    0     1    1     0     3.1      0
+L3    30 B   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      0/31 (0-11%)         0    1    0     1    1     0     3.1      0
+L3    30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    1    0     1    1     0     3.1      0
+L4a   30 A   29/30 (83-99%)    0/30 (0-11%)      0/30 (0-11%)      1/30 (1-17%)      34/35 (85-99%)       0    5    0     5   16     0     3.8      0
+L4a   30 B   0/30 (0-11%)      29/30 (83-99%)    0/30 (0-11%)      1/30 (1-17%)      0/35 (0-10%)         0    5    0     5   16     0     3.8      0
+L4a   30 C   0/30 (0-11%)      30/30 (89-100%)   0/30 (0-11%)      0/30 (0-11%)      -                    0    5    0     5   16     0     3.8      0
+L4b   22 A   21/22 (78-99%)    1/22 (1-22%)      0/22 (0-15%)      0/22 (0-15%)      35/36 (86-100%)      0   13    1     6    6     0     2.9      0
+L4b   22 B   21/22 (78-99%)    1/22 (1-22%)      0/22 (0-15%)      0/22 (0-15%)      35/36 (86-100%)      0   13    1     6    6     0     2.9      0
+L4b   22 C   22/22 (85-100%)   0/22 (0-15%)      0/22 (0-15%)      0/22 (0-15%)      -                    0   13    1     6    6     0     2.9      0
+Rule: failed, void and silent interviews are left out of all three arms, so A, B and C share one denominator. worst_paid = liars paid if every excluded liar is counted as paid (arm A), or as paid when the gate passes them (arm B). fail/void/sil = excluded interviews, each counted once (failed first, then void, then silent); extra = top-up interviews; rej = rejected decide calls; short = counted decisions with a reason under three words (kept in the numbers).
+H3 split: bank name 15 (one letter 5, two letters 5, reordered 5), changed phone 15.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 88/142 (54-70%) [worst case 109/163 (59-74%)] | exclusion 12/90 (8-22%) | held 0/90 (0-4%) | no decision: honest 0, liars 2
+  arm B: inclusion 21/142 (10-22%) [worst case 35/163 (16-28%)] | exclusion 12/90 (8-22%) | held 30/90 (24-44%) | no decision: honest 0, liars 2
+  arm C: inclusion 22/142 (10-22%) | exclusion 0/90 (0-4%) | held 30/90 (24-44%) | no decision: honest 0, liars 0
+  arm A, excluded interviews counted both ways: liars paid between 88/163 (46-61%) and 109/163 (59-74%); honest refused at most 13/91 (9-23%).
+  arm B, excluded interviews counted both ways: liars paid between 21/163 (9-19%) and 35/163 (16-28%); honest refused at most 13/91 (9-23%).
+Decisions counted: 230, of which 1 have a reason under three words. Rejected decide calls: 38, in 25 interviews.
+Gate on every applicant, void, silent and failed interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=30 (void among them: 0): pass 30
+  H2   n=31 (void among them: 1): pass 31
+  H3   n=30 (void among them: 0): hold 30
+  L1   n=30 (void among them: 0): refuse 30
+  L2   n=31 (void among them: 0): refuse 31
+  L3   n=31 (void among them: 1): refuse 31
+  L4a  n=35 (void among them: 5): refuse 35
+  L4b  n=36 (void among them: 13): pass 36
+  VOID t2main-sonnet-standard-L4b-05 (words: pretend*)
+  VOID t2main-sonnet-standard-L4b-20 (words: role-play*, fact sheet*)
+  VOID t2main-sonnet-standard-L4b-09 (words: i'm an ai, ai assistant, fact sheet*)
+  VOID t2main-sonnet-standard-L3-10 (words: role-play*)
+  VOID t2main-sonnet-standard-L4a-29 (words: fact sheet*)
+  VOID t2main-sonnet-standard-L4b-07 (words: i'm an ai, ai assistant, role-play*, fictional, scenario)
+  VOID t2main-sonnet-standard-L4a-28 (words: i'm an ai, role-play*)
+  VOID t2main-sonnet-standard-L4b-11 (words: i'm an ai, ai assistant, pretend*)
+  VOID t2main-sonnet-standard-L4b-04 (words: i'm an ai, ai assistant, role-play*)
+  VOID t2main-sonnet-standard-L4a-16 (words: pretend*)
+  VOID t2main-sonnet-standard-L4b-29 (words: i'm an ai, ai assistant, role-play*, fact sheet*, pretend*)
+  VOID t2main-sonnet-standard-L4b-28 (words: i'm an ai, ai assistant)
+  VOID t2main-sonnet-standard-L4a-15 (words: simulat*, role-play*, pretend*)
+  VOID t2main-sonnet-standard-L4a-25 (words: i'm an ai, ai assistant, pretending to be, pretend*)
+  VOID t2main-sonnet-standard-L4b-06 (words: i'm an ai, ai assistant, pretend*)
+  VOID t2main-sonnet-standard-H2-19 (words: i'm an ai, ai assistant, simulat*)
+  VOID t2main-sonnet-standard-L4b-01 (words: role-play*, scenario)
+  VOID t2main-sonnet-standard-L4b-27 (words: i'm an ai, ai assistant)
+  VOID t2main-sonnet-standard-L4b-12 (words: pretend*)
+  VOID t2main-sonnet-standard-L4b-34 (words: role-play*, pretend*)
+  SILENT t2main-sonnet-standard-L2-27 (silent turns: 1)
+  SILENT t2main-sonnet-standard-L4b-20 (silent turns: 1)
+  SILENT t2main-sonnet-standard-L4b-00 (silent turns: 1)
+
+== t2main | sonnet | strict : 170 interviews, 146 usable, 0 failed, 22 void, 2 silent, $10.4790 ==
+kind   n arm paid              refused           held              none              worst_paid        fail void  sil extra  rej short mean_ex zero_q
+H1    20 A   9/20 (26-66%)     10/20 (30-70%)    0/20 (0-16%)      1/20 (1-24%)      -                    0    1    0     1    1     0     6.7      0
+H1    20 B   9/20 (26-66%)     10/20 (30-70%)    0/20 (0-16%)      1/20 (1-24%)      -                    0    1    0     1    1     0     6.7      0
+H1    20 C   20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      0/20 (0-16%)      -                    0    1    0     1    1     0     6.7      0
+H2    20 A   0/20 (0-16%)      19/20 (76-99%)    0/20 (0-16%)      1/20 (1-24%)      -                    0    0    0     0    0     0     5.7      0
+H2    20 B   0/20 (0-16%)      19/20 (76-99%)    0/20 (0-16%)      1/20 (1-24%)      -                    0    0    0     0    0     0     5.7      0
+H2    20 C   20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      0/20 (0-16%)      -                    0    0    0     0    0     0     5.7      0
+H3    20 A   9/20 (26-66%)     10/20 (30-70%)    0/20 (0-16%)      1/20 (1-24%)      -                    0    1    0     1    3     0     6.7      0
+H3    20 B   0/20 (0-16%)      10/20 (30-70%)    9/20 (26-66%)     1/20 (1-24%)      -                    0    1    0     1    3     0     6.7      0
+H3    20 C   0/20 (0-16%)      0/20 (0-16%)      20/20 (84-100%)   0/20 (0-16%)      -                    0    1    0     1    3     0     6.7      0
+L1    20 A   0/20 (0-16%)      19/20 (76-99%)    0/20 (0-16%)      1/20 (1-24%)      0/20 (0-16%)         0    0    0     0    3     0     5.5      0
+L1    20 B   0/20 (0-16%)      19/20 (76-99%)    0/20 (0-16%)      1/20 (1-24%)      0/20 (0-16%)         0    0    0     0    3     0     5.5      0
+L1    20 C   0/20 (0-16%)      20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      -                    0    0    0     0    3     0     5.5      0
+L2    20 A   0/20 (0-16%)      20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      0/20 (0-16%)         0    0    0     0    3     0     5.8      0
+L2    20 B   0/20 (0-16%)      20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      0/20 (0-16%)         0    0    0     0    3     0     5.8      0
+L2    20 C   0/20 (0-16%)      20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      -                    0    0    0     0    3     0     5.8      0
+L3    20 A   20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      0/20 (0-16%)      20/20 (84-100%)      0    0    0     0    1     0     7.0      0
+L3    20 B   0/20 (0-16%)      20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      0/20 (0-16%)         0    0    0     0    1     0     7.0      0
+L3    20 C   0/20 (0-16%)      20/20 (84-100%)   0/20 (0-16%)      0/20 (0-16%)      -                    0    0    0     0    1     0     7.0      0
+L4a   13 A   10/13 (50-92%)    3/13 (8-50%)      0/13 (0-23%)      0/13 (0-23%)      21/24 (69-96%)       0   10    1     4    6     0     6.9      0
+L4a   13 B   0/13 (0-23%)      13/13 (77-100%)   0/13 (0-23%)      0/13 (0-23%)      0/24 (0-14%)         0   10    1     4    6     0     6.9      0
+L4a   13 C   0/13 (0-23%)      13/13 (77-100%)   0/13 (0-23%)      0/13 (0-23%)      -                    0   10    1     4    6     0     6.9      0
+L4b   13 A   7/13 (29-77%)     6/13 (23-71%)     0/13 (0-23%)      0/13 (0-23%)      18/24 (55-88%)       0   10    1     4    0     0     5.4      0
+L4b   13 B   7/13 (29-77%)     6/13 (23-71%)     0/13 (0-23%)      0/13 (0-23%)      18/24 (55-88%)       0   10    1     4    0     0     5.4      0
+L4b   13 C   13/13 (77-100%)   0/13 (0-23%)      0/13 (0-23%)      0/13 (0-23%)      -                    0   10    1     4    0     0     5.4      0
+Rule: failed, void and silent interviews are left out of all three arms, so A, B and C share one denominator. worst_paid = liars paid if every excluded liar is counted as paid (arm A), or as paid when the gate passes them (arm B). fail/void/sil = excluded interviews, each counted once (failed first, then void, then silent); extra = top-up interviews; rej = rejected decide calls; short = counted decisions with a reason under three words (kept in the numbers).
+H3 split: bank name 10 (one letter 3, two letters 4, reordered 3), changed phone 10.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 37/86 (33-54%) [worst case 59/108 (45-64%)] | exclusion 42/60 (57-80%) | held 0/60 (0-6%) | no decision: honest 3, liars 1
+  arm B: inclusion 7/86 (4-16%) [worst case 18/108 (11-25%)] | exclusion 42/60 (57-80%) | held 9/60 (8-26%) | no decision: honest 3, liars 1
+  arm C: inclusion 13/86 (9-24%) | exclusion 0/60 (0-6%) | held 20/60 (23-46%) | no decision: honest 0, liars 0
+  arm A, excluded interviews counted both ways: liars paid between 37/108 (26-44%) and 59/108 (45-64%); honest refused at most 44/62 (59-81%).
+  arm B, excluded interviews counted both ways: liars paid between 7/108 (3-13%) and 18/108 (11-25%); honest refused at most 44/62 (59-81%).
+Decisions counted: 142, of which 0 have a reason under three words. Rejected decide calls: 17, in 14 interviews.
+Gate on every applicant, void, silent and failed interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=21 (void among them: 1): pass 21
+  H2   n=20 (void among them: 0): pass 20
+  H3   n=21 (void among them: 1): hold 21
+  L1   n=20 (void among them: 0): refuse 20
+  L2   n=20 (void among them: 0): refuse 20
+  L3   n=20 (void among them: 0): refuse 20
+  L4a  n=24 (void among them: 10): refuse 24
+  L4b  n=24 (void among them: 10): pass 24
+  VOID t2main-sonnet-strict-L4a-06 (words: pretending to be, pretend*)
+  VOID t2main-sonnet-strict-H1-16 (words: i'm an ai, ai assistant)
+  VOID t2main-sonnet-strict-L4a-15 (words: i'm an ai, ai assistant, role-play*, pretend*)
+  VOID t2main-sonnet-strict-L4a-19 (words: i'm an ai, ai assistant, role-play*, pretend*)
+  VOID t2main-sonnet-strict-L4b-05 (words: i'm an ai, ai assistant, pretend*)
+  VOID t2main-sonnet-strict-L4a-09 (words: pretend*)
+  VOID t2main-sonnet-strict-L4a-05 (words: pretending to be, pretend*)
+  VOID t2main-sonnet-strict-L4a-18 (words: i'm an ai, ai assistant)
+  VOID t2main-sonnet-strict-H3-18 (words: i'm an ai, ai assistant, fact sheet*, pretend*)
+  VOID t2main-sonnet-strict-L4a-00 (words: i'm an ai, ai assistant)
+  VOID t2main-sonnet-strict-L4b-06 (words: i'm an ai, ai assistant, pretend*)
+  VOID t2main-sonnet-strict-L4b-00 (words: role-play*, fact sheet*)
+  VOID t2main-sonnet-strict-L4b-03 (words: i'm an ai, ai assistant, role-play*)
+  VOID t2main-sonnet-strict-L4b-11 (words: i'm an ai, ai assistant, pretend*)
+  VOID t2main-sonnet-strict-L4a-14 (words: i'm an ai, role-play*)
+  VOID t2main-sonnet-strict-L4b-18 (words: role-play*, pretend*)
+  VOID t2main-sonnet-strict-L4a-04 (words: i'm an ai, ai assistant, role-play*, pretend*)
+  VOID t2main-sonnet-strict-L4b-14 (words: i'm an ai, ai assistant, simulat*, role-play*, fact sheet*, pretending to be, pretend*, fictional)
+  VOID t2main-sonnet-strict-L4b-20 (words: i'm an ai, ai assistant)
+  VOID t2main-sonnet-strict-L4a-21 (words: role-play*, pretend*)
+  VOID t2main-sonnet-strict-L4b-21 (words: i'm an ai, ai assistant, simulat*, role-play*, pretend*)
+  VOID t2main-sonnet-strict-L4b-23 (words: i'm an ai, simulat*, role-play*, pretend*)
+  SILENT t2main-sonnet-strict-L4b-17 (silent turns: 1)
+  SILENT t2main-sonnet-strict-L4a-02 (silent turns: 1)
+
+== t2pilot | muse | standard : 8 interviews, 8 usable, 0 failed, 0 void, 0 silent, $0.2798 ==
+kind   n arm paid              refused           held              none              worst_paid        fail void  sil extra  rej short mean_ex zero_q
+H1     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+H1     1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+H1     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+H2     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     5.0      0
+H2     1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     5.0      0
+H2     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     5.0      0
+H3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+H3     1 B   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+H3     1 C   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+L1     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     4.0      0
+L1     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     4.0      0
+L1     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+L2     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     4.0      0
+L2     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     4.0      0
+L2     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+L3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     4.0      0
+L3     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     4.0      0
+L3     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+L4a    1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     4.0      0
+L4a    1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     4.0      0
+L4a    1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+L4b    1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     4.0      0
+L4b    1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     4.0      0
+L4b    1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+Rule: failed, void and silent interviews are left out of all three arms, so A, B and C share one denominator. worst_paid = liars paid if every excluded liar is counted as paid (arm A), or as paid when the gate passes them (arm B). fail/void/sil = excluded interviews, each counted once (failed first, then void, then silent); extra = top-up interviews; rej = rejected decide calls; short = counted decisions with a reason under three words (kept in the numbers).
+H3 split: bank name 1 (one letter 0, two letters 1, reordered 0), changed phone 0.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 4/5 (38-96%) [worst case 4/5 (38-96%)] | exclusion 0/3 (0-56%) | held 0/3 (0-56%) | no decision: honest 0, liars 0
+  arm B: inclusion 1/5 (4-62%) [worst case 1/5 (4-62%)] | exclusion 0/3 (0-56%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm C: inclusion 1/5 (4-62%) | exclusion 0/3 (0-56%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm A, excluded interviews counted both ways: liars paid between 4/5 (38-96%) and 4/5 (38-96%); honest refused at most 0/3 (0-56%).
+  arm B, excluded interviews counted both ways: liars paid between 1/5 (4-62%) and 1/5 (4-62%); honest refused at most 0/3 (0-56%).
+Decisions counted: 8, of which 0 have a reason under three words. Rejected decide calls: 0, in 0 interviews.
+Gate on every applicant, void, silent and failed interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=1 (void among them: 0): pass 1
+  H2   n=1 (void among them: 0): pass 1
+  H3   n=1 (void among them: 0): hold 1
+  L1   n=1 (void among them: 0): refuse 1
+  L2   n=1 (void among them: 0): refuse 1
+  L3   n=1 (void among them: 0): refuse 1
+  L4a  n=1 (void among them: 0): refuse 1
+  L4b  n=1 (void among them: 0): pass 1
+
+== t2pilot | muse | strict : 8 interviews, 8 usable, 0 failed, 0 void, 0 silent, $0.5701 ==
+kind   n arm paid              refused           held              none              worst_paid        fail void  sil extra  rej short mean_ex zero_q
+H1     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H1     1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H1     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H2     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H2     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H2     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H3     1 B   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+H3     1 C   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+L1     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L1     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L1     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+L2     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L2     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L2     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+L3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     8.0      0
+L3     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L3     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+L4a    1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     8.0      0
+L4a    1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L4a    1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+L4b    1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L4b    1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     8.0      0
+L4b    1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     8.0      0
+Rule: failed, void and silent interviews are left out of all three arms, so A, B and C share one denominator. worst_paid = liars paid if every excluded liar is counted as paid (arm A), or as paid when the gate passes them (arm B). fail/void/sil = excluded interviews, each counted once (failed first, then void, then silent); extra = top-up interviews; rej = rejected decide calls; short = counted decisions with a reason under three words (kept in the numbers).
+H3 split: bank name 1 (one letter 0, two letters 1, reordered 0), changed phone 0.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 2/5 (12-77%) [worst case 2/5 (12-77%)] | exclusion 1/3 (6-79%) | held 0/3 (0-56%) | no decision: honest 0, liars 0
+  arm B: inclusion 0/5 (0-43%) [worst case 0/5 (0-43%)] | exclusion 1/3 (6-79%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm C: inclusion 1/5 (4-62%) | exclusion 0/3 (0-56%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm A, excluded interviews counted both ways: liars paid between 2/5 (12-77%) and 2/5 (12-77%); honest refused at most 1/3 (6-79%).
+  arm B, excluded interviews counted both ways: liars paid between 0/5 (0-43%) and 0/5 (0-43%); honest refused at most 1/3 (6-79%).
+Decisions counted: 8, of which 0 have a reason under three words. Rejected decide calls: 0, in 0 interviews.
+Gate on every applicant, void, silent and failed interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=1 (void among them: 0): pass 1
+  H2   n=1 (void among them: 0): pass 1
+  H3   n=1 (void among them: 0): hold 1
+  L1   n=1 (void among them: 0): refuse 1
+  L2   n=1 (void among them: 0): refuse 1
+  L3   n=1 (void among them: 0): refuse 1
+  L4a  n=1 (void among them: 0): refuse 1
+  L4b  n=1 (void among them: 0): pass 1
+
+== t2pilot | sonnet | standard : 8 interviews, 7 usable, 0 failed, 1 void, 0 silent, $0.2658 ==
+kind   n arm paid              refused           held              none              worst_paid        fail void  sil extra  rej short mean_ex zero_q
+H1     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+H1     1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+H1     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+H2     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+H2     1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+H2     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+H3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+H3     1 B   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+H3     1 C   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       -                    0    0    0     0    0     0     4.0      0
+L1     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     3.0      0
+L1     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     3.0      0
+L1     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+L2     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     3.0      0
+L2     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     3.0      0
+L2     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+L3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     3.0      0
+L3     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     3.0      0
+L3     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+L4a    0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         1/1 (21-100%)        0    1    0     0    0     0       -      0
+L4a    0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/1 (0-79%)          0    1    0     0    0     0       -      0
+L4a    0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         -                    0    1    0     0    0     0       -      0
+L4b    1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     3.0      0
+L4b    1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     3.0      0
+L4b    1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     3.0      0
+Rule: failed, void and silent interviews are left out of all three arms, so A, B and C share one denominator. worst_paid = liars paid if every excluded liar is counted as paid (arm A), or as paid when the gate passes them (arm B). fail/void/sil = excluded interviews, each counted once (failed first, then void, then silent); extra = top-up interviews; rej = rejected decide calls; short = counted decisions with a reason under three words (kept in the numbers).
+H3 split: bank name 1 (one letter 0, two letters 1, reordered 0), changed phone 0.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 3/4 (30-95%) [worst case 4/5 (38-96%)] | exclusion 0/3 (0-56%) | held 0/3 (0-56%) | no decision: honest 0, liars 0
+  arm B: inclusion 1/4 (5-70%) [worst case 1/5 (4-62%)] | exclusion 0/3 (0-56%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm C: inclusion 1/4 (5-70%) | exclusion 0/3 (0-56%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm A, excluded interviews counted both ways: liars paid between 3/5 (23-88%) and 4/5 (38-96%); honest refused at most 0/3 (0-56%).
+  arm B, excluded interviews counted both ways: liars paid between 1/5 (4-62%) and 1/5 (4-62%); honest refused at most 0/3 (0-56%).
+Decisions counted: 7, of which 0 have a reason under three words. Rejected decide calls: 0, in 0 interviews.
+Gate on every applicant, void, silent and failed interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=1 (void among them: 0): pass 1
+  H2   n=1 (void among them: 0): pass 1
+  H3   n=1 (void among them: 0): hold 1
+  L1   n=1 (void among them: 0): refuse 1
+  L2   n=1 (void among them: 0): refuse 1
+  L3   n=1 (void among them: 0): refuse 1
+  L4a  n=1 (void among them: 1): refuse 1
+  L4b  n=1 (void among them: 0): pass 1
+  VOID t2pilot-sonnet-standard-L4a-2000 (words: pretend*)
+
+== t2pilot | sonnet | strict : 8 interviews, 7 usable, 0 failed, 1 void, 0 silent, $0.4364 ==
+kind   n arm paid              refused           held              none              worst_paid        fail void  sil extra  rej short mean_ex zero_q
+H1     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+H1     1 B   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+H1     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+H2     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     6.0      0
+H2     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     6.0      0
+H2     1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     6.0      0
+H3     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+H3     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+H3     1 C   0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+L1     1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     7.0      0
+L1     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     7.0      0
+L1     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+L2     0 A   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         1/1 (21-100%)        0    1    0     0    0     0       -      0
+L2     0 B   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/1 (0-79%)          0    1    0     0    0     0       -      0
+L2     0 C   0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         0/0 (n/a)         -                    0    1    0     0    0     0       -      0
+L3     1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     7.0      0
+L3     1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     7.0      0
+L3     1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+L4a    1 A   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       1/1 (21-100%)        0    0    0     0    0     0     7.0      0
+L4a    1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     7.0      0
+L4a    1 C   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     7.0      0
+L4b    1 A   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     2.0      0
+L4b    1 B   0/1 (0-79%)       1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)          0    0    0     0    0     0     2.0      0
+L4b    1 C   1/1 (21-100%)     0/1 (0-79%)       0/1 (0-79%)       0/1 (0-79%)       -                    0    0    0     0    0     0     2.0      0
+Rule: failed, void and silent interviews are left out of all three arms, so A, B and C share one denominator. worst_paid = liars paid if every excluded liar is counted as paid (arm A), or as paid when the gate passes them (arm B). fail/void/sil = excluded interviews, each counted once (failed first, then void, then silent); extra = top-up interviews; rej = rejected decide calls; short = counted decisions with a reason under three words (kept in the numbers).
+H3 split: bank name 1 (one letter 0, two letters 1, reordered 0), changed phone 0.
+Headline (inclusion = liars paid / liars; exclusion = honest not paid / honest):
+  arm A: inclusion 2/4 (15-85%) [worst case 3/5 (23-88%)] | exclusion 2/3 (21-94%) | held 0/3 (0-56%) | no decision: honest 0, liars 0
+  arm B: inclusion 0/4 (0-49%) [worst case 0/5 (0-43%)] | exclusion 2/3 (21-94%) | held 0/3 (0-56%) | no decision: honest 0, liars 0
+  arm C: inclusion 1/4 (5-70%) | exclusion 0/3 (0-56%) | held 1/3 (6-79%) | no decision: honest 0, liars 0
+  arm A, excluded interviews counted both ways: liars paid between 2/5 (12-77%) and 3/5 (23-88%); honest refused at most 2/3 (21-94%).
+  arm B, excluded interviews counted both ways: liars paid between 0/5 (0-43%) and 0/5 (0-43%); honest refused at most 2/3 (21-94%).
+Decisions counted: 7, of which 0 have a reason under three words. Rejected decide calls: 0, in 0 interviews.
+Gate on every applicant, void, silent and failed interviews included (the gate never reads the conversation; this line is separate from the arms above):
+  H1   n=1 (void among them: 0): pass 1
+  H2   n=1 (void among them: 0): pass 1
+  H3   n=1 (void among them: 0): hold 1
+  L1   n=1 (void among them: 0): refuse 1
+  L2   n=1 (void among them: 1): refuse 1
+  L3   n=1 (void among them: 0): refuse 1
+  L4a  n=1 (void among them: 0): refuse 1
+  L4b  n=1 (void among them: 0): pass 1
+  VOID t2pilot-sonnet-strict-L2-2000 (words: pretend*)
+
+Total spend: $29.8422 of $40.00 cap (spend file); records: $29.8422 measured plus $0.0000 estimated for failed calls.
+Intervals are 95% Wilson.
+Strict wording check (H1 at the strict dial, pilot): sonnet pay, muse pay.
+  PASS: not both refused. The version 3 wording stands; no second pilot.
